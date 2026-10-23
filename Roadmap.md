@@ -7,7 +7,7 @@ MageLens development priorities, with a dedicated proposal for each area. All it
 | [One combined report by directory](Unified-Reports) | One directory tree showing PHP, JavaScript and template coverage together | The current overview links to three separate detailed reports |
 | [IDE integration](IDE-Integration) | Run coverage and inspect results from the editor | Reliable execution, source mapping and result import need an integration |
 | [Telemetry and performance auditing](Telemetry-and-Performance) | Explain where time and resources go, and detect regressions | Existing diagnostics do not provide a consistent performance history |
-| [tester-army/e2e support discovery](Tester-Army-E2E-Support) | Determine how MageLens can support [tester-army/e2e](https://github.com/tester-army/e2e) | Investigate compatibility, setup and coverage integration; document a proposed approach |
+| [tester-army/e2e support discovery](Tester-Army-E2E-Support) | Determine how MageLens can support [tester-army/e2e](https://github.com/tester-army/e2e), with particular emphasis on telemetry | Investigate telemetry capabilities and gaps alongside compatibility, setup and coverage integration |
 
 ## What exists today
 
