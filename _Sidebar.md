@@ -5,3 +5,4 @@
 - [One combined report by directory](Unified-Reports)
 - [IDE integration](IDE-Integration)
 - [Telemetry and performance auditing](Telemetry-and-Performance)
+- [tester-army/e2e support discovery](Tester-Army-E2E-Support)
