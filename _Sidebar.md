@@ -1,4 +1,5 @@
 - [Home](Home)
+- **[Live Hyvä demo report](https://magelens-coverage-demo.wintrywood128.chatgpt.site)**
 - [Roadmap](Roadmap)
 - [Windows compatibility and E2E testing](Windows-Compatibility)
 - [macOS compatibility](macOS-Compatibility)

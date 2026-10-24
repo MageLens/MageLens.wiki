@@ -4,6 +4,8 @@ MageLens is a Docker-based development and testing environment for **Magento Ope
 
 Work with **Luma or Hyvä**, watch tests through the live browser viewer, and inspect coverage to find the application behavior your tests have missed. PHP, Composer, Node and the browser tooling run in containers.
 
+> **[View the live Hyvä demo report →](https://magelens-coverage-demo.wintrywood128.chatgpt.site)** — PHP, JavaScript and template coverage from a Hyvä CSP storefront with 98 passing Playwright tests.
+
 ## Why MageLens?
 
 MageLens grew out of a real-world Magento project with **600+ E2E tests**, where coverage helped uncover forgotten features, broken functionality, and legacy template overrides the tests never exercised.
