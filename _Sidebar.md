@@ -9,3 +9,4 @@
 - [tester-army/e2e support discovery](Tester-Army-E2E-Support)
 - [HTML5 markup validity audit](HTML5-Markup-Validity-Audit)
 - [XML configuration usage coverage](XML-Configuration-Coverage)
+- [EAV attribute usage coverage](EAV-Attribute-Usage-Coverage)
