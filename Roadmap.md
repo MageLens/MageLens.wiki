@@ -11,6 +11,7 @@ MageLens development priorities, with a dedicated proposal for each area. All it
 | [HTML5 markup validity audit](HTML5-Markup-Validity-Audit) | Detect invalid HTML markup in pages exercised by E2E tests | Define validation rules, capture relevant page states and integrate actionable findings into reports |
 | [XML configuration usage coverage](XML-Configuration-Coverage) | Show evidence of XML declarations affecting application behavior | Preserve source provenance through merges and caches and define precise evidence for each configuration family |
 | [EAV attribute usage coverage](EAV-Attribute-Usage-Coverage) | Represent installed EAV attributes as code and show how scenarios use them | Generate a reliable representation from installed metadata and distinguish actual usage from loading |
+| [Machine readable reports](Machine-readable-reports) | Give AI agents precise coverage evidence through a portable SQLite report and deterministic queries | Versioned schema, evidence semantics, source validation and bounded query access need implementation |
 
 ## What exists today
 
