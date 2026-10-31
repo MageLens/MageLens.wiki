@@ -4,6 +4,7 @@ MageLens development priorities, with a dedicated proposal for each area. All it
 | --- | --- | --- |
 | [Windows compatibility and E2E testing](Windows-Compatibility) | A documented Windows workflow backed by repeatable tests on Windows | Host integration, filesystem behavior and Windows browser access need validation |
 | [macOS compatibility](macOS-Compatibility) | Verified workflows on Apple silicon and Intel Macs | Architecture, filesystem, certificate and host-tool behavior need recorded evidence |
+| [Warden, DDEV and other container environments](Container-Environment-Support) | Run MageLens in existing container environments beyond Mark Shust's Docker Magento, starting with Warden and DDEV | Environment integration, source mapping and coverage collection need adapters and E2E validation |
 | [One combined report by directory](Unified-Reports) | One directory tree showing PHP, JavaScript and template coverage together | The current overview links to three separate detailed reports |
 | [IDE integration](IDE-Integration) | Run coverage and inspect results from the editor | Reliable execution, source mapping and result import need an integration |
 | [Telemetry and performance auditing](Telemetry-and-Performance) | Explain where time and resources go, and detect regressions | Existing diagnostics do not provide a consistent performance history |

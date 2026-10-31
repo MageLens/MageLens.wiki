@@ -3,6 +3,7 @@
 - [Roadmap](Roadmap)
 - [Windows compatibility and E2E testing](Windows-Compatibility)
 - [macOS compatibility](macOS-Compatibility)
+- [Warden, DDEV and other container environments](Container-Environment-Support)
 - [One combined report by directory](Unified-Reports)
 - [IDE integration](IDE-Integration)
 - [Telemetry and performance auditing](Telemetry-and-Performance)
