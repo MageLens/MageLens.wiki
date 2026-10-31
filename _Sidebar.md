@@ -10,3 +10,4 @@
 - [HTML5 markup validity audit](HTML5-Markup-Validity-Audit)
 - [XML configuration usage coverage](XML-Configuration-Coverage)
 - [EAV attribute usage coverage](EAV-Attribute-Usage-Coverage)
+- [Machine readable reports](Machine-readable-reports)
