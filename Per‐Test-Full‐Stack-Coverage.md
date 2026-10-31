@@ -26,7 +26,7 @@ Aggregate coverage shows what the suite executed, but not which scenarios produc
 
 ## Dependencies and related work
 
-Coordinate collection contracts with the SQLite schema, [failed-run diagnostics](Coverage-Diagnostics-for-Failed-Runs) and [validated shard merging](Parallel-Coverage-Collection-and-Merging). [Change-aware coverage](Change-Aware-Coverage) consumes observed test-to-code relationships. Future [XML](XML-Configuration-Coverage) and [EAV](EAV-Attribute-Usage-Coverage) usage should retain test and attempt identity wherever their collectors support it; [background work](CLI-and-Background-Process-Coverage) requires reliable job or message correlation.
+Coordinate collection contracts with the SQLite schema, [failed-run diagnostics](Coverage-Diagnostics-for-Failed-Runs) and [validated shard merging](Parallel-Coverage-Collection-and-Merging). [Change-aware coverage](https://github.com/MageLens/MageLens/wiki/Change%E2%80%90Aware-Coverage) consumes observed test-to-code relationships. Future [XML](XML-Configuration-Coverage) and [EAV](EAV-Attribute-Usage-Coverage) usage should retain test and attempt identity wherever their collectors support it; [background work](CLI-and-Background-Process-Coverage) requires reliable job or message correlation.
 
 ## Nuances
 
