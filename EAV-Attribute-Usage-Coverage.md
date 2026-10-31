@@ -26,3 +26,10 @@ Then report attribute usage as a separate coverage dimension, with links to the 
 - Both platforms, three storefront profiles and both runners pass the relevant integration tests and the extended twelve-combination isolated E2E matrix, including run isolation, unchanged source and failure cleanup. Performance measurements and supported scope are published with the results.
 
 Coordinate the representation and report with [one combined report by directory](Unified-Reports), and share evidence and run controls with [XML configuration coverage](XML-Configuration-Coverage). Open decisions include the representation language, snapshot storage, attribute scope, collector hooks, handling changes during a run and how to present database-owned attributes in a source-oriented report. No implementation, end-to-end validation or benchmark has yet been completed for this proposal.
+
+## Related coverage evidence work
+
+This remains an OSS initiative. Use [per-test full-stack coverage](https://github.com/MageLens/MageLens/wiki/Per%E2%80%90Test-Full%E2%80%90Stack-Coverage) to associate future observed usage with tests and separate attempts wherever the EAV collector supports reliable correlation, and expose it through the [SQLite report](Machine-readable-reports). [CLI/background collection](CLI-and-Background-Process-Coverage) can supply process context for non-HTTP usage; unsupported or unattributed paths remain explicit.
+
+Keep metadata loading separate from attribute reads, writes, filtering, rendering and API emission. Test attribution does not turn metadata access into value usage or prove an assertion. [Failed-run diagnostics](Coverage-Diagnostics-for-Failed-Runs) may retain available observations with matching metadata snapshots and explicit completeness, without treating partial evidence as a successful report. The existing representation, evidence rules and completion criteria above remain required.
+
