@@ -29,3 +29,10 @@ Inventory every XML file in scope, including custom files, but do not promise pr
 The initial prototype remains partial until the supported families have functioning evidence contracts and the required accuracy and performance checks pass. Coordinate report presentation with [one combined report by directory](Unified-Reports) and benchmarking with [telemetry and performance auditing](Telemetry-and-Performance).
 
 Investigation baseline: Magento Open Source 2.4.8-p5 and Mage-OS 2.3.0, reviewed on 28 October 2026. Source inspection identified candidate hooks and merge behavior; no collector, runtime benchmark or E2E validation was performed.
+
+## Related coverage evidence work
+
+This remains an OSS initiative. [Per-test full-stack coverage](https://github.com/MageLens/MageLens/wiki/Per%E2%80%90Test-Full%E2%80%90Stack-Coverage) should associate supported observed XML usage with the originating test and attempt, including request or process context. Preserve the distinctions between a declaration existing and being effective, configuration being loaded and behavior being invoked, and setup work being planned and applied. Unsupported or ambiguous attribution must remain explicit.
+
+[CLI and background process coverage](CLI-and-Background-Process-Coverage) supplies the shared process boundaries and job/message correlation for the setup and background phase above. It does not replace the XML-family evidence contracts. Expose these relationships through the [SQLite report](Machine-readable-reports). [Failed-run diagnostics](Coverage-Diagnostics-for-Failed-Runs) may retain available, clearly labelled observations separately from successful report publication; the existing completeness and success gates remain intact.
+
