@@ -11,7 +11,19 @@ MageLens development priorities, with a dedicated proposal for each area. All it
 | [HTML5 markup validity audit](HTML5-Markup-Validity-Audit) | Detect invalid HTML markup in pages exercised by E2E tests | Define validation rules, capture relevant page states and integrate actionable findings into reports |
 | [XML configuration usage coverage](XML-Configuration-Coverage) | Show evidence of XML declarations affecting application behavior | Preserve source provenance through merges and caches and define precise evidence for each configuration family |
 | [EAV attribute usage coverage](EAV-Attribute-Usage-Coverage) | Represent installed EAV attributes as code and show how scenarios use them | Generate a reliable representation from installed metadata and distinguish actual usage from loading |
-| [Machine readable reports](Machine-readable-reports) | Give AI agents precise coverage evidence through a portable SQLite report and deterministic queries | Versioned schema, evidence semantics, source validation and bounded query access need implementation |
+| [Machine readable reports](Machine-readable-reports) | Give developers and AI agents precise coverage evidence through a portable SQLite report and deterministic queries | Versioned schema, evidence semantics, source validation and bounded query access need implementation |
+| [OSS-01 — Per-test full-stack coverage](https://github.com/MageLens/MageLens/wiki/Per%E2%80%90Test-Full%E2%80%90Stack-Coverage) | Navigate between tests, attempts and observed PHP, JavaScript and template execution | **High priority:** reliable attribution across requests, retries and parallel execution |
+| [OSS-02 — Change-aware coverage](https://github.com/MageLens/MageLens/wiki/Change%E2%80%90Aware-Coverage) | Inspect changed eligible points and observed covering tests | **High priority:** source-validated Git diff queries with explicit scope and measurement limits |
+| [OSS-03 — Coverage diagnostics for failed runs](Coverage-Diagnostics-for-Failed-Runs) | Inspect available evidence even when tests or collection fail | **High priority:** distinguish test outcome from complete, partial, invalid or unavailable evidence |
+| [OSS-04 — CLI and background process coverage](CLI-and-Background-Process-Coverage) | Measure controlled cron, queues, indexers and CLI work | **High priority:** bounded collection, reliable job correlation and cleanup |
+| [OSS-05 — Parallel coverage collection and merging](Parallel-Coverage-Collection-and-Merging) | Combine independently collected shard evidence through supported interfaces | **Medium priority:** validate compatible identities and expected shard/test inventories |
+| [OSS-06 — Advanced PHP branch coverage](Advanced-PHP-Branch-Coverage) | Optionally inspect decision outcomes in selected PHP logic | **Medium priority:** qualify collector capabilities, source mapping and measured overhead |
+
+## Product boundary
+
+MageLens OSS owns accurate execution collection, portable evidence and deterministic access: SQLite reports, per-test attribution and factual lookups, Git diff coverage, failed-run diagnostics, HTTP/CLI/background collection, validated shard merging, optional PHP branches, XML configuration and EAV usage. Raw evidence, SQLite export and ordinary queries remain available to developers and external AI agents without MageLens Commerce.
+
+MageLens Commerce is the separate product, not Adobe Commerce edition support. Its planned value is managed execution and optimization: targeted mutation testing, historical risk-aware test selection, automated sharding and environments, AI-assisted test improvement, historical coverage analysis and automated PR policies. Deterministic automation need not use AI. Integrations require versioned contracts and their own validation; an OSS collector does not establish an available Commerce capability. Existing OSS compatibility, unified reporting, IDE, telemetry and markup-auditing plans remain in this roadmap.
 
 ## What exists today
 
@@ -27,6 +39,12 @@ The current `coverage/index.html` presents summary metrics and links to separate
 4. Add performance baselines during the compatibility work; expand them into repeatable audits and a history view as telemetry becomes available.
 
 The sequence is a recommendation, not a fixed schedule. Each page identifies the work, dependencies, open decisions and evidence required for completion. No release dates or implementation status are implied.
+
+### Coverage evidence dependencies
+
+[SQLite foundation](Machine-readable-reports) → [failed-run diagnostics](Coverage-Diagnostics-for-Failed-Runs) and [per-test attribution](https://github.com/MageLens/MageLens/wiki/Per%E2%80%90Test-Full%E2%80%90Stack-Coverage) → [change-aware coverage](https://github.com/MageLens/MageLens/wiki/Change%E2%80%90Aware-Coverage) → [background collection](CLI-and-Background-Process-Coverage) and [validated shard merging](Parallel-Coverage-Collection-and-Merging) → [optional deeper PHP branch measurement](Advanced-PHP-Branch-Coverage).
+
+This is dependency guidance, not a delivery schedule or a replacement for the existing sequence above. Background coverage can move earlier where critical behavior is asynchronous. XML and EAV usage should share test/attempt identity wherever their collectors support it, while preserving their separate evidence semantics.
 
 ## Shared completion standard
 
