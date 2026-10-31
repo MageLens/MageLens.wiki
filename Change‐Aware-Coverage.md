@@ -26,7 +26,7 @@ Developers need to understand what tests exercised in a particular change withou
 
 ## Dependencies and related work
 
-This extends the changed-code queries already specified in [Machine readable reports](Machine-readable-reports); use that versioned schema and bounded CLI rather than defining a competing export or query interface. [Per-test full-stack coverage](Per-Test-Full-Stack-Coverage) enables test links, while [failed-run diagnostics](Coverage-Diagnostics-for-Failed-Runs) supplies explicit partial-evidence states.
+This extends the changed-code queries already specified in [Machine readable reports](Machine-readable-reports); use that versioned schema and bounded CLI rather than defining a competing export or query interface. [Per-test full-stack coverage](https://github.com/MageLens/MageLens/wiki/Per%E2%80%90Test-Full%E2%80%90Stack-Coverage) enables test links, while [failed-run diagnostics](Coverage-Diagnostics-for-Failed-Runs) supplies explicit partial-evidence states.
 
 ## Nuances
 
