@@ -1,43 +1,23 @@
 [← Roadmap](Roadmap)
 
-**Status: planned.** Establish a reliable Windows installation and coverage workflow, then protect it with automated E2E testing on a Windows host.
+**Status: completed.** Windows is officially supported through WSL2. The Mage-OS/Luma/Cypress profile runs on an actual Windows host in the required CI matrix.
 
-## Current position and gap
+## Supported configuration
 
-The [requirements](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/README.md#requirements) list Linux and macOS. MageLens uses Bash entry points, host UID/GID values, bind-mounted source and a host domain helper that edits `/etc/hosts` before invoking the upstream certificate tool. These are concrete host dependencies even though PHP and browsers run in containers. See [shared helpers](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/bin/common), [domain setup](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/bin/expose-tools), and [Compose configuration](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/compose.yaml).
+Run MageLens commands inside Ubuntu 24.04 under WSL2, with Docker running Linux containers and the checkout stored in the WSL Linux filesystem. The tested installation uses `./install.sh --mageos --container-only`; PHP and browsers run in containers.
 
-The existing isolated tests install with `--container-only`, and their HTTPS/viewer checks execute inside a container. They do not prove Windows DNS resolution, browser certificate trust, or browser access from Windows. See the [E2E harness](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/tests/e2e-isolated.sh).
+The active Windows CI case uses `windows-latest` with a local WSL2 VM. Native PowerShell/Git Bash execution, Windows ARM and checkouts mounted from a Windows drive are outside this qualified configuration.
 
-## Proposed support target
+## Completed validation
 
-Start with a supported Windows release, WSL 2, a named Linux distribution, and Docker Desktop using Linux containers. Run MageLens commands inside WSL and keep the checkout in its Linux filesystem. Docker recommends that filesystem for bind-mounted source performance and file-change delivery. Record exact versions when validating this target. [Docker WSL guidance](https://docs.docker.com/desktop/features/wsl/best-practices/).
+- The [Windows host feasibility run](https://github.com/MageLens/MageLens/actions/runs/41296912030) verified Linux Docker/Compose, mounts, symlinks, container DNS, Windows filesystem access and Windows-side loopback forwarding.
+- The [passing Windows E2E job for v1.7.0](https://github.com/MageLens/MageLens/actions/runs/41421565922/job/125198074355) completed the Mage-OS/Luma/Cypress installation and seven acceptance scenarios, with coverage, source-preservation, cleanup and runner-recovery checks.
+- The [required CI gate](https://github.com/MageLens/MageLens/actions/runs/41421565922) passed all nine installations and 63 acceptance scenarios, including complete same-theme report comparisons across Linux and Windows.
 
-Native PowerShell/Git Bash execution and Windows ARM should remain separate support decisions until tested. Do not treat a working WSL installation as evidence for every Windows configuration.
+See the [test guide](https://github.com/MageLens/MageLens/blob/v1.7.0/tests/README.md) and [CI workflow](https://github.com/MageLens/MageLens/blob/v1.7.0/.github/workflows/ci.yml) for the maintained matrix and evidence requirements.
 
-## Work to complete
+## Scope of support
 
-| Area | Investigation and deliverable |
-| --- | --- |
-| Environment detection | Check Docker availability, Linux-container mode, Compose requirements and the selected WSL environment; give an actionable failure before installation starts |
-| Source files | Test executable bits, LF/CRLF checkout behavior, spaces in paths, permissions and source hashes; document the supported checkout location |
-| Host access | Verify storefront, Admin and read-only viewer from a Windows browser; handle Windows and WSL DNS/certificate stores explicitly |
-| Lifecycle | Check installation, reruns, source edits, service restart, cancellation, cleanup and recovery without removing unrelated Docker resources |
-| Reports | Open the generated report from Windows and verify that source paths and links resolve correctly |
+The Windows qualification covers Mage-OS, Luma and Cypress. The full eight platform/theme/runner combinations are qualified on Linux.
 
-## E2E approach
-
-Use a Windows machine or runner with a working WSL 2/Docker environment. Prove that environment first; a Windows runner label alone is insufficient. Start with the existing Mage-OS/Luma smoke path to investigate failures without Marketplace credentials, then execute the full twelve-combination matrix for the declared Windows target. Keep Magento credentials confined to the existing isolated credential mechanism.
-
-Add host-side checks for Windows browser access and the ordinary installer path alongside the container-only matrix. Capture Windows, WSL, distribution, Docker, architecture and filesystem details with the test artifacts. Keep the same coverage, unchanged-source, no-skipped-tests and runner-recovery assertions as the existing suite.
-
-## Acceptance criteria
-
-- A fresh Windows machine can follow the documented supported path through installation, tests, report browsing and service restart.
-- All twelve combinations pass on the declared target, with reports and logs linked to the tested commit and host configuration.
-- Windows browser access to the storefront, Admin and viewer is demonstrated; container-internal access alone does not satisfy this criterion.
-- Editing source from the intended editor workflow updates the next coverage run without corrupting original files or leaving ownership problems.
-- Failed and interrupted runs retain useful diagnostics and clean only their own test resources.
-
-## Decisions and dependencies
-
-Select the initial Windows version, WSL distribution and maintained runner before claiming support. Decide whether Windows-mounted checkouts are supported or documented as outside the first target. Coordinate source-path handling with [IDE integration](IDE-Integration) and record timings for [performance auditing](Telemetry-and-Performance).
+The tested `--container-only` path avoids host DNS and certificate changes. Windows browser certificate trust and automatic Windows host integration are not established by container-internal browser checks.

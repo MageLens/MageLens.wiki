@@ -1,8 +1,7 @@
-MageLens development priorities, with a dedicated proposal for each area. All items are **planned**; the acceptance criteria below describe future work, not verified capabilities or delivery commitments.
+MageLens development priorities, with a dedicated proposal for each area. The initiatives in the table are **planned**; their acceptance criteria describe future work. Completed platform support is recorded under [What exists today](#what-exists-today).
 
 | Initiative | Intended outcome | Main gap |
 | --- | --- | --- |
-| [Windows compatibility and E2E testing](Windows-Compatibility) | A documented Windows workflow backed by repeatable tests on Windows | Host integration, filesystem behavior and Windows browser access need validation |
 | [macOS compatibility](macOS-Compatibility) | Verified workflows on Apple silicon and Intel Macs | Architecture, filesystem, certificate and host-tool behavior need recorded evidence |
 | [Warden, DDEV and other container environments](Container-Environment-Support) | Run MageLens in existing container environments beyond Mark Shust's Docker Magento, starting with Warden and DDEV | Environment integration, source mapping and coverage collection need adapters and E2E validation |
 | [One combined report by directory](Unified-Reports) | One directory tree showing PHP, JavaScript and template coverage together | The current overview links to three separate detailed reports |
@@ -28,13 +27,17 @@ MageLens Commerce is the separate product, not Adobe Commerce edition support. I
 
 ## What exists today
 
-The repository provides an isolated E2E harness and a twelve-combination matrix: Magento Open Source and Mage-OS, three storefront profiles, and Cypress and Playwright. The matrix checks application behavior, coverage integrity and runner recovery. Its existence alone does not establish Windows or macOS support; the checked-in GitHub workflow publishes releases and does not execute that matrix. See the [test guide](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/tests/README.md) and [workflow](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/.github/workflows/release.yml).
+**Linux and Windows support is complete.** Official host support covers Linux and [Windows through WSL2](Windows-Compatibility). Run Windows commands inside Ubuntu 24.04 and keep the project in the WSL Linux filesystem. The tested Windows profile is Mage-OS, Luma and Cypress with `--container-only`.
+
+GitHub Actions runs nine installations: all eight Linux combinations of Magento Open Source/Mage-OS, Luma/Hyvä CSP and Cypress/Playwright, plus the Windows profile. The required gate checks 63 acceptance scenarios, coverage equality, source preservation and runner recovery. See the [passing v1.7.0 CI run](https://github.com/MageLens/MageLens/actions/runs/41421565922), [test guide](https://github.com/MageLens/MageLens/blob/v1.7.0/tests/README.md) and [CI workflow](https://github.com/MageLens/MageLens/blob/v1.7.0/.github/workflows/ci.yml).
+
+macOS may work with Docker running Linux containers, but it is **not officially supported**. Official Apple silicon and Intel support remains [planned](macOS-Compatibility); neither macOS configuration has completed qualification.
 
 The current `coverage/index.html` presents summary metrics and links to separate PHP, JavaScript and template reports. The reporting initiative replaces that split browsing experience with **one combined directory hierarchy**, where all three coverage dimensions appear on each directory row. It does not mean merging historical test runs. See the [current overview generator](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/bin/report-index.cjs).
 
 ## Proposed delivery sequence
 
-1. Establish Windows and macOS test environments and record the exact host configurations. These investigations can proceed independently.
+1. Complete macOS qualification on suitable Apple silicon and Intel hosts and record the supported configurations.
 2. Define the shared directory and file coverage model, then deliver the combined report. Preserve the different measurement meanings while presenting them together.
 3. Build an initial IDE integration on the existing commands and exports, then reuse the combined report's source mapping and data model for richer editor views.
 4. Add performance baselines during the compatibility work; expand them into repeatable audits and a history view as telemetry becomes available.
@@ -51,4 +54,4 @@ This is dependency guidance, not a delivery schedule or a replacement for the ex
 
 Changes must preserve original source files, exclude warm-up activity from coverage, and retain the checks that reject stale or incomplete results. Before a software release, run the complete required E2E matrix and other project-required checks against the final candidate. A smoke test helps development but does not replace that gate. See [project instructions](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/AGENTS.md).
 
-Analysis baseline: MageLens commit [`8659943`](https://github.com/VitaliyBoyko/MageLens/commit/86599434e9596235d3432c39225a6ea1219ebed6), reviewed on 23 October 2026. These pages record source analysis and proposals; they do not claim that new compatibility or performance tests have run.
+Feature-proposal analysis baseline: MageLens commit [`8659943`](https://github.com/VitaliyBoyko/MageLens/commit/86599434e9596235d3432c39225a6ea1219ebed6), reviewed on 23 October 2026. Platform support was updated on 4 November 2026 using the v1.7.0 CI evidence linked above. Remaining proposals do not imply completed implementation or validation.

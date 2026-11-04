@@ -1,10 +1,10 @@
 [← Roadmap](Roadmap)
 
-**Status: planned.** Turn the documented macOS requirement into a clearly bounded, reproducible compatibility claim for Apple silicon and Intel Macs.
+**Status: official support planned.** MageLens may work on macOS with Docker running Linux containers, but macOS is not officially supported. Qualification is still required for Apple silicon and Intel Macs.
 
 ## Current position and gap
 
-The [README](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/README.md#requirements) already lists macOS. The repository has shared Bash commands and a platform/theme/runner E2E matrix, but its checked-in CI configuration does not supply macOS test results. This roadmap item verifies the existing expectation and fixes any failures discovered; it does not assume that Docker eliminates host differences.
+Linux and Windows through WSL2 are officially supported. macOS remains outside the required CI matrix: hosted Apple silicon and Intel installation attempts could not complete qualification within the available resource limits. Apple silicon awaits a suitable self-hosted Mac. See the recorded [host feasibility results](https://github.com/MageLens/MageLens/blob/v1.7.0/tests/README.md#hosted-runner-feasibility-and-cost) and the [current CI workflow](https://github.com/MageLens/MageLens/blob/v1.7.0/.github/workflows/ci.yml).
 
 The project builds a PHP image from a pinned upstream recipe and has separate Cypress and Playwright runner images. Architecture coverage must include those images and the inherited database, cache, search and web services. The pins alone do not establish that every component runs natively on both architectures. See [dependency pins](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/dependencies.yaml), [PHP build](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/bin/build-php-image), and [runner images](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/docker/runner/Dockerfile).
 
@@ -29,7 +29,7 @@ Retain the current policy rejecting symlinked coverage sources. Compatibility fi
 
 ## E2E approach
 
-Provision a Mac test host for each architecture included in the support claim. First exercise one isolated installation to locate host-specific problems. Then run the complete twelve-combination matrix on each declared architecture, retaining the existing checks for coverage equivalence, source preservation, cleanup and browser recovery.
+Provision a Mac test host for each architecture included in the support claim. First exercise one isolated installation to locate host-specific problems. Then run all eight platform/theme/runner combinations on each declared architecture, retaining the existing checks for coverage equivalence, source preservation, cleanup and browser recovery.
 
 The isolated harness uses `--container-only`, so separately exercise the ordinary installation path and host-browser HTTPS access. Record exact macOS/Docker versions, shell version, filesystem, resource allocation and native/emulated image choices with the evidence. Missing Intel or Apple silicon evidence must remain visible as an unverified target.
 
@@ -37,7 +37,7 @@ The isolated harness uses `--container-only`, so separately exercise the ordinar
 
 - The documented setup works from a clean machine on every declared macOS architecture.
 - Both Cypress and Playwright work through the shared commands and read-only viewer.
-- All twelve combinations pass on each declared target, with artifacts tied to the tested commit.
+- All eight platform/theme/runner combinations pass on each declared target, with artifacts tied to the tested commit.
 - Host domain and certificate setup succeeds, and generated reports open correctly in the host browser.
 - Source edits are reflected in the next run; original source bytes, permissions and cleanup behavior remain correct.
 - Unsupported architectures or required emulation are stated explicitly, together with observed limitations.
