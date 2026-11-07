@@ -1,7 +1,8 @@
-MageLens development priorities, with a dedicated proposal for each area. The initiatives in the table are **planned**; their acceptance criteria describe future work. Completed platform support is recorded under [What exists today](#what-exists-today).
+MageLens development priorities, with a dedicated proposal for each area. Unless stated otherwise, the initiatives in the table are **planned**; their acceptance criteria describe future work. Branching research and its prototype are complete, with product integration and qualification still outstanding. Completed platform support is recorded under [What exists today](#what-exists-today).
 
 | Initiative | Intended outcome | Main gap |
 | --- | --- | --- |
+| [Branching](Branching) | Reuse shared test setup through checkpoints while preserving accurate PHP, JavaScript and template coverage | **Research complete; prototype complete.** Coverage integration, real application qualification, runner compatibility and recovery remain to be delivered |
 | [macOS compatibility](macOS-Compatibility) | Verified workflows on Apple silicon and Intel Macs | Architecture, filesystem, certificate and host-tool behavior need recorded evidence |
 | [Warden, DDEV and other container environments](Container-Environment-Support) | Run MageLens in existing container environments beyond Mark Shust's Docker Magento, starting with Warden and DDEV | Environment integration, source mapping and coverage collection need adapters and E2E validation |
 | magerun database helpers and fixtures | Share database operations, helper commands and fixture creation across Cypress and Playwright through magerun, reusing the installed application's `app/etc/env.php` | Replace separate Cypress and Playwright database adapters with a common CLI interface; validate fixture creation, cleanup and isolation |

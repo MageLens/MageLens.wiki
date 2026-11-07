@@ -1,6 +1,7 @@
 - [Home](Home)
 - **[Live Hyvä demo report](https://magelens-coverage-demo.wintrywood128.chatgpt.site)**
 - [Roadmap](Roadmap)
+- [Branching](Branching)
 - [Windows support (completed)](Windows-Compatibility)
 - [macOS compatibility](macOS-Compatibility)
 - [Warden, DDEV and other container environments](Container-Environment-Support)
