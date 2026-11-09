@@ -3,7 +3,7 @@
 - [Roadmap](Roadmap)
 - [Branching](Branching)
 - [Windows support (completed)](Windows-Compatibility)
-- [macOS compatibility](macOS-Compatibility)
+- [macOS Apple Silicon support (completed)](macOS-Compatibility)
 - [Warden, DDEV and other container environments](Container-Environment-Support)
 - [One combined report by directory](Unified-Reports)
 - [IDE integration](IDE-Integration)
