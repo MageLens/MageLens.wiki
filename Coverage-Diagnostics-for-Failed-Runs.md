@@ -32,4 +32,4 @@ Use the [SQLite report](Machine-readable-reports) for diagnostic export and boun
 
 A failed test does not automatically invalidate every observation collected before failure. A passing test does not prove that every collector completed. A process or storage failure may prevent recovery; report that limitation instead of promising an artifact in every failure mode.
 
-Failed-run evidence collection, export and deterministic inspection remain OSS. MageLens Commerce may add managed investigation workflows around this evidence.
+Failed-run evidence collection, export and deterministic inspection remain available in OSS.
