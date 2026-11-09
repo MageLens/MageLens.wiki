@@ -34,4 +34,4 @@ Use the [SQLite report's versioned evidence contracts](Machine-readable-reports)
 
 Do not add or average coverage percentages, or merge incompatible runs by rewriting their identities. Declare compatibility and expected contributions before interpreting a combined result.
 
-Collection formats, user-directed sharding and validated merging remain OSS. Automatic workload balancing, worker allocation, managed environments and resource optimization belong to MageLens Commerce, whose integration needs its own validation.
+Collection formats, user-directed sharding and validated merging remain available in OSS.
