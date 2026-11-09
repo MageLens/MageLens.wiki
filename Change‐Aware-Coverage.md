@@ -32,4 +32,4 @@ This extends the changed-code queries already specified in [Machine readable rep
 
 Diff reporting is factual execution evidence, not an automatic safety guarantee or risk-ranking engine. An executed changed point does not establish that its result was asserted. Unmeasured changes must remain visible even when no reliable executable-point mapping exists.
 
-Git diff coverage and direct factual lookups remain OSS. MageLens Commerce may add managed analysis, historical selection and PR policies through separately validated integrations.
+Git diff coverage and direct factual lookups remain available in OSS.
