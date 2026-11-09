@@ -31,4 +31,4 @@ Extend the [SQLite report](Machine-readable-reports) with versioned capability a
 
 Branch coverage and mutation testing answer different questions: observing a decision outcome does not establish that assertions would detect a realistic fault. No branch collector, speed target or delivery date is promised by this proposal.
 
-Optional PHP branch collection belongs in OSS. Targeted mutation testing workflows belong to MageLens Commerce; raw branch evidence and ordinary queries remain available to developers and external agents.
+Optional PHP branch collection, raw branch evidence and ordinary queries remain available in OSS.
