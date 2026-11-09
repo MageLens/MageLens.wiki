@@ -1,10 +1,10 @@
 [← Roadmap](Roadmap)
 
-**Status: official support planned.** MageLens may work on macOS with Docker running Linux containers, but macOS is not officially supported. Qualification is still required for Apple silicon and Intel Macs.
+**Status: Apple Silicon supported and qualified; Intel Mac qualification pending.** MageLens officially supports Apple Silicon (`darwin/arm64` hosts running `linux/arm64` containers) via Docker Desktop or Colima with virtualization (`vz`). All eight platform, theme, and browser runner combinations have been qualified end-to-end with full coverage equivalence.
 
-## Current position and gap
+## Current position
 
-Linux and Windows through WSL2 are officially supported. macOS remains outside the required CI matrix: hosted Apple silicon and Intel installation attempts could not complete qualification within the available resource limits. Apple silicon awaits a suitable self-hosted Mac. See the recorded [host feasibility results](https://github.com/MageLens/MageLens/blob/v1.7.0/tests/README.md#hosted-runner-feasibility-and-cost) and the [current CI workflow](https://github.com/MageLens/MageLens/blob/v1.7.0/.github/workflows/ci.yml).
+Apple Silicon Macs (`darwin/arm64`) are qualified across the complete eight-combination matrix (Magento Open Source & Mage-OS × Luma & Hyvä CSP × Cypress & Playwright). On Apple Silicon, prebuilt Linux amd64 images from GHCR are not used; container images are built automatically from source with native arm64 support, including Cypress 16.2.1 source builds (`DISABLE_SNAPSHOT_REQUIRE=1`). Intel Mac qualification remains pending.
 
 The project builds a PHP image from a pinned upstream recipe and has separate Cypress and Playwright runner images. Architecture coverage must include those images and the inherited database, cache, search and web services. The pins alone do not establish that every component runs natively on both architectures. See [dependency pins](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/dependencies.yaml), [PHP build](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/bin/build-php-image), and [runner images](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/docker/runner/Dockerfile).
 
