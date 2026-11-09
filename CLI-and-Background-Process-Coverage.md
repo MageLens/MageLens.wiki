@@ -34,4 +34,4 @@ Use [per-test attribution](https://github.com/MageLens/MageLens/wiki/Per%E2%80%9
 
 Enqueueing a message or scheduling a job does not prove its handler ran. Unsupported propagation must remain unattributed rather than guessed. Background collection may move earlier in the dependency sequence for projects whose critical behavior is asynchronous.
 
-HTTP, CLI and background execution evidence remain OSS. Managed environments, worker allocation and automatic orchestration belong to MageLens Commerce.
+HTTP, CLI and background execution evidence remain available in OSS.
