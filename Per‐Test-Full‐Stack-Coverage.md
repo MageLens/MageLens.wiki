@@ -32,4 +32,4 @@ Coordinate collection contracts with the SQLite schema, [failed-run diagnostics]
 
 Do not infer ownership from the final aggregate report or subtract cumulative boolean hit sets to determine what each test executed. Storing aggregate coverage in SQLite does not create attribution. Coverage proves execution, not that an assertion checked the result.
 
-Factual test-to-code lookups remain OSS, including queries over retained evidence. Historical, risk-aware selection policy and managed execution belong to MageLens Commerce; ordinary evidence access does not require Commerce.
+Factual test-to-code lookups, including queries over retained evidence, remain available in OSS.
