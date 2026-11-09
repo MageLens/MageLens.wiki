@@ -23,11 +23,7 @@ MageLens development priorities, with a dedicated proposal for each area. Unless
 | [OSS-05 — Parallel coverage collection and merging](Parallel-Coverage-Collection-and-Merging) | Combine independently collected shard evidence through supported interfaces | **Medium priority:** validate compatible identities and expected shard/test inventories |
 | [OSS-06 — Advanced PHP branch coverage](Advanced-PHP-Branch-Coverage) | Optionally inspect decision outcomes in selected PHP logic | **Medium priority:** qualify collector capabilities, source mapping and measured overhead |
 
-## Product boundary
-
-MageLens OSS owns accurate execution collection, portable evidence and deterministic access: SQLite reports, per-test attribution and factual lookups, Git diff coverage, failed-run diagnostics, HTTP/CLI/background collection, validated shard merging, optional PHP branches, XML configuration and EAV usage. Raw evidence, SQLite export and ordinary queries remain available to developers and external AI agents without MageLens Commerce.
-
-MageLens Commerce is the separate product, not Adobe Commerce edition support. Its planned value is managed execution and optimization: targeted mutation testing, historical risk-aware test selection, automated sharding and environments, AI-assisted test improvement, historical coverage analysis and automated PR policies. Deterministic automation need not use AI. Integrations require versioned contracts and their own validation; an OSS collector does not establish an available Commerce capability. Existing OSS compatibility, unified reporting, IDE, telemetry and markup-auditing plans remain in this roadmap.
+MageLens OSS owns accurate execution collection, portable evidence and deterministic access: SQLite reports, per-test attribution and factual lookups, Git diff coverage, failed-run diagnostics, HTTP/CLI/background collection, validated shard merging, optional PHP branches, XML configuration and EAV usage. Raw evidence, SQLite export and ordinary queries remain available to developers and external AI agents.
 
 ## What exists today
 
