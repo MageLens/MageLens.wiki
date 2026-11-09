@@ -31,7 +31,7 @@ The HTML reports are designed for humans. Developers and AI agents need direct a
 - Execution does not prove assertions or correctness. Expose hit counts and test-to-code relationships only where actually collected.
 - Validate source identity before interpreting locations or comparing runs; regression claims require compatible scope and measurements.
 - Build and finalize the database after collection and merging. Avoid database writes during PHP requests or concurrent shards writing to one report.
-- MCP integration and migrating the HTML renderer to SQLite are follow-ups. Managed historical analytics belongs to MageLens Commerce; deterministic inspection and comparison of retained evidence remain available in OSS.
+- MCP integration and migrating the HTML renderer to SQLite are follow-ups. Deterministic inspection and comparison of retained evidence remain available in OSS.
 
 ## Dependencies and related work
 
@@ -41,5 +41,5 @@ The HTML reports are designed for humans. Developers and AI agents need direct a
 - [CLI/background collection](CLI-and-Background-Process-Coverage), [validated shard merging](Parallel-Coverage-Collection-and-Merging) and [optional PHP branch coverage](Advanced-PHP-Branch-Coverage) contribute explicit provenance, scope and capability metadata through versioned contracts.
 - [XML configuration](XML-Configuration-Coverage) and [EAV usage](EAV-Attribute-Usage-Coverage) remain distinct evidence dimensions; retain test and attempt identity when supported.
 
-Portable SQLite export, raw evidence, ordinary deterministic queries and direct factual test-to-code lookups remain OSS for developers and external agents. MageLens Commerce adds managed workflows and optimization, without restricting that evidence access. Integration requires versioned contracts and separate validation; a planned OSS collector does not establish an available Commerce feature.
+Portable SQLite export, raw evidence, ordinary deterministic queries and direct factual test-to-code lookups remain available in OSS for developers and external agents.
 
