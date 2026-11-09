@@ -6,6 +6,16 @@
 
 Reuse shared test setup through application and browser checkpoints, reducing repeated execution while preserving MageLens's PHP, JavaScript and HTML/PHTML coverage. Restoring a checkpoint must preserve test isolation and trustworthy evidence about what actually executed.
 
+## Recommended testing strategy
+
+Use branching for isolated functional tests on pull requests. Reusing shared setup can reduce repeated execution and provide faster feedback to developers. This is the primary goal of branching; performance gains and coverage remain subject to qualification.
+
+Run these tests in a disposable environment without internet access from the PHP container. Do not connect live ERP, shipping, tax or search providers. Mock their requests and responses using deterministic fake data, and keep any mock state isolated or reset between branches. Allow only the local services needed by the test environment.
+
+Checkpoint restoration can rewind application state, including ID sequences, while external systems retain the effects of earlier branches. Sibling branches may therefore reuse an order or other identifier that an external service has already seen, causing collisions, misleading results or unintended side effects. Isolating and mocking integrations avoids depending on external state that the checkpoint cannot restore.
+
+For release testing, use traditional linear end-to-end tests to exercise complete journeys and the relevant real integrations in an appropriate test environment. These tests complement the fast, mocked pull request suite: mocked responses do not verify actual provider behavior or integration contracts.
+
 ## Completed
 
 - [x] Research checkpoint capture, restoration, shared-prefix planning and execution costs.
