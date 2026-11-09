@@ -3,7 +3,6 @@ MageLens development priorities, with a dedicated proposal for each area. Unless
 | Initiative | Intended outcome | Main gap |
 | --- | --- | --- |
 | [Branching](Branching) | Reuse shared test setup through checkpoints while preserving accurate PHP, JavaScript and template coverage | **Research complete; prototype complete.** Coverage integration, real application qualification, runner compatibility and recovery remain to be delivered |
-| [macOS compatibility](macOS-Compatibility) | Verified workflows on Apple silicon and Intel Macs | **Apple Silicon qualified across all 8 matrix combinations;** Intel Mac qualification remains |
 | [Warden, DDEV and other container environments](Container-Environment-Support) | Run MageLens in existing container environments beyond Mark Shust's Docker Magento, starting with Warden and DDEV | Environment integration, source mapping and coverage collection need adapters and E2E validation |
 | magerun database helpers and fixtures | Share database operations, helper commands and fixture creation across Cypress and Playwright through magerun, reusing the installed application's `app/etc/env.php` | Replace separate Cypress and Playwright database adapters with a common CLI interface; validate fixture creation, cleanup and isolation |
 | [One combined report by directory](Unified-Reports) | One directory tree showing PHP, JavaScript and template coverage together | The current overview links to three separate detailed reports |
@@ -34,16 +33,15 @@ MageLens Commerce is the separate product, not Adobe Commerce edition support. I
 
 GitHub Actions runs nine installations: all eight Linux combinations of Magento Open Source/Mage-OS, Luma/Hyvä CSP and Cypress/Playwright, plus the Windows profile. The required gate checks 63 acceptance scenarios, coverage equality, source preservation and runner recovery. See the [passing v1.7.0 CI run](https://github.com/MageLens/MageLens/actions/runs/41421565922), [test guide](https://github.com/MageLens/MageLens/blob/v1.7.0/tests/README.md) and [CI workflow](https://github.com/MageLens/MageLens/blob/v1.7.0/.github/workflows/ci.yml).
 
-**macOS Apple Silicon support is qualified.** Apple Silicon (`darwin/arm64`) with Docker running native `linux/arm64` containers is fully qualified across all eight matrix combinations with verified coverage equivalence across Cypress and Playwright. Intel Mac qualification remains [planned](macOS-Compatibility).
+**macOS Apple Silicon support is complete.** [Apple Silicon](macOS-Compatibility) (`darwin/arm64`) with Docker Desktop or Colima using `vz` and native `linux/arm64` containers is qualified across all eight matrix combinations with verified coverage equivalence across Cypress and Playwright. Intel macOS support is not planned; it was investigated, but performance was insufficient to justify support.
 
 The current `coverage/index.html` presents summary metrics and links to separate PHP, JavaScript and template reports. The reporting initiative replaces that split browsing experience with **one combined directory hierarchy**, where all three coverage dimensions appear on each directory row. It does not mean merging historical test runs. See the [current overview generator](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/bin/report-index.cjs).
 
 ## Proposed delivery sequence
 
-1. Complete macOS qualification on suitable Apple silicon and Intel hosts and record the supported configurations.
-2. Define the shared directory and file coverage model, then deliver the combined report. Preserve the different measurement meanings while presenting them together.
-3. Build an initial IDE integration on the existing commands and exports, then reuse the combined report's source mapping and data model for richer editor views.
-4. Add performance baselines during the compatibility work; expand them into repeatable audits and a history view as telemetry becomes available.
+1. Define the shared directory and file coverage model, then deliver the combined report. Preserve the different measurement meanings while presenting them together.
+2. Build an initial IDE integration on the existing commands and exports, then reuse the combined report's source mapping and data model for richer editor views.
+3. Add performance baselines and expand them into repeatable audits and a history view as telemetry becomes available.
 
 The sequence is a recommendation, not a fixed schedule. Each page identifies the work, dependencies, open decisions and evidence required for completion. No release dates or implementation status are implied.
 
