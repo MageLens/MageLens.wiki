@@ -41,6 +41,8 @@ These milestones establish feasibility, not complete application coverage or rel
 
 - [ ] **Replace unqualified performance assumptions.** AUTO selection uses fixed costs from an HTTP fixture. Measure and qualify capture, restore, reset and execution costs against real Magento/Mage-OS workloads with coverage enabled. Version the estimates and their limits; verify that checkpoint selection produces useful savings without weakening correctness checks.
 
+- [ ] **Evaluate initial timing calibration.** Measure a small representative test set, freeze calibration before prediction, and check whether it improves accuracy on separate tests.
+
 - [ ] **Define and qualify deployment requirements.** Current execution requires a disposable installation, local database and file sessions, controlled writers, and working filesystem reflinks. Linux is the current development path; Windows and macOS branching are not qualified. Document supported configurations and storage setup, validate intended hosts directly, and retain explicit restrictions for unsupported services and state. Existing ordinary coverage support on a host does not establish branching support there.
 
 ## Completion criteria
