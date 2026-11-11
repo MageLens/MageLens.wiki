@@ -5,6 +5,7 @@
   - [Windows support (completed)](Windows-Compatibility)
   - [macOS Apple Silicon support (completed)](macOS-Compatibility)
   - [Warden, DDEV and other container environments](Container-Environment-Support)
+  - [Symfony commerce platform support](Symfony-Commerce-Platform-Support)
   - [One combined report by directory](Unified-Reports)
   - [IDE integration](IDE-Integration)
   - [Telemetry and performance auditing](Telemetry-and-Performance)
