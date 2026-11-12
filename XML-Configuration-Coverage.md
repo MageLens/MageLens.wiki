@@ -27,6 +27,15 @@ Inventory every XML file in scope, including custom files, but do not promise pr
 - Report potentially unused, overridden, unknown and unmeasured settings separately, with the path, source, scope, evidence and reason. Dynamic paths, cached reads, incomplete collection, environment-specific and infrequently used features must not be presented as proof that a setting is safe to remove.
 - Protect sensitive configuration: do not include secret values in reports, logs or exported artifacts. The detector is advisory and must never automatically modify or delete configuration. Validate the approach with scoped overrides, warm and cold caches, dynamic paths and incomplete runs before drawing conclusions.
 
+## Unused database triggers detector
+
+**Status: planned; requires investigation.** Identify potentially unused database triggers, including triggers left behind by removed extensions, and provide evidence to help developers review them.
+
+- Inventory triggers in the test database with their schema, table, name, event, timing and definition; identify their likely origin where reliable. Include Magento-managed triggers such as materialized-view indexer triggers, as well as custom and third-party triggers.
+- Investigate database-version-specific methods to observe individual trigger execution during selected web, CLI and background test scenarios. Validate accuracy, required privileges, overhead and isolation before choosing a collection method. Executing a statement against a table is not by itself proof that a trigger fired.
+- Report observed triggers, triggers not observed in the measured scenarios, and unmeasured or ambiguous triggers separately, with the evidence and collection limitations. Account for triggers created or dropped during setup, reindexing or mode changes. A trigger not observed during tests may still be required in production or for infrequent operations.
+- Keep detection advisory: never alter or remove triggers automatically. Validate with fired and unfired triggers, multiple triggers on a table, transaction rollback, indexer mode changes and incomplete collection.
+
 ## Completion criteria
 
 - Eligible unvisited declarations remain visible at zero when their collector works; unsupported, uncollected and stale or ambiguous results remain visibly unmeasured. Disabled and overridden declarations retain their state and origins.
