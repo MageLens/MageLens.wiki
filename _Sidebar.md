@@ -6,7 +6,7 @@
   - [macOS Apple Silicon support (completed)](macOS-Compatibility)
   - [Warden, DDEV and other container environments](Container-Environment-Support)
   - [Symfony commerce platform support](Symfony-Commerce-Platform-Support)
-  - [Historical image retention](Historical-Image-Retention)
+  - [Historical image retention (completed)](Historical-Image-Retention)
   - [One combined report by directory](Unified-Reports)
   - [IDE integration](IDE-Integration)
   - [CI and Debug modes](CI-and-Debug-Modes)
