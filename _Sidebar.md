@@ -9,6 +9,7 @@
   - [Historical image retention](Historical-Image-Retention)
   - [One combined report by directory](Unified-Reports)
   - [IDE integration](IDE-Integration)
+  - [CI and Debug modes](CI-and-Debug-Modes)
   - [Telemetry and performance auditing](Telemetry-and-Performance)
   - [tester-army/e2e support discovery](Tester-Army-E2E-Support)
   - [HTML5 markup validity audit](HTML5-Markup-Validity-Audit)
