@@ -18,6 +18,15 @@ Inventory every XML file in scope, including custom files, but do not promise pr
 4. **Collect setup and background work separately.** Add explicit CLI and worker collection for schema setup, cron, queues and indexers. For declarative schema, distinguish interpretation, comparison, planned and applied DDL, and assertions; test fresh installs, upgrades and idempotent reruns in isolation. Correlate individual jobs or messages rather than attributing shared worker activity to a browser test.
 5. **Integrate reporting and validation.** Reuse existing scope and run controls, prepare zero-hit metadata before warm-up, and collect current-run evidence afterward. Add optional test/attempt correlation for Cypress and Playwright. Publish only after run and manifest identities, record completeness, unchanged sources and successful tests are verified; preserve cleanup on failure or interruption. Present runtime, setup and lifecycle evidence separately, with filters and source drill-down.
 
+## Unused settings detector
+
+**Status: planned; requires investigation.** Extend configuration coverage to identify potentially unused settings from Magento's `core_config_data`, module `etc/config.xml` defaults, and deployment configuration in `app/etc/config.php` and `app/etc/env.php`.
+
+- Inventory configuration paths and their origins, scopes, overrides and effective values according to Magento's precedence and inheritance rules. Account for disabled or removed modules and settings whose consumers are missing where they can be identified reliably.
+- Collect evidence of configuration reads during the selected test runs, including supported web, CLI and background processes. Distinguish a path that was observed from one that was not observed in the measured scenarios; loading or merging an entire configuration file alone is not evidence that every setting was used.
+- Report potentially unused, overridden, unknown and unmeasured settings separately, with the path, source, scope, evidence and reason. Dynamic paths, cached reads, incomplete collection, environment-specific and infrequently used features must not be presented as proof that a setting is safe to remove.
+- Protect sensitive configuration: do not include secret values in reports, logs or exported artifacts. The detector is advisory and must never automatically modify or delete configuration. Validate the approach with scoped overrides, warm and cold caches, dynamic paths and incomplete runs before drawing conclusions.
+
 ## Completion criteria
 
 - Eligible unvisited declarations remain visible at zero when their collector works; unsupported, uncollected and stale or ambiguous results remain visibly unmeasured. Disabled and overridden declarations retain their state and origins.
