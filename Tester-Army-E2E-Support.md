@@ -1,11 +1,13 @@
 [← Roadmap](Roadmap)
 
-**Status: planned discovery.** Investigate how MageLens can support [tester-army/e2e](https://github.com/tester-army/e2e).
+**Status: Discovery completed. Support for [tester-army/e2e](https://github.com/tester-army/e2e) is not planned.**
 
-Assess its runner, dependencies, configuration and test-data requirements. Identify what is needed to run its tests against a MageLens environment and collect PHP, JavaScript and template coverage.
+## Decision
 
-**Telemetry is an especially important discovery priority.** Assess what telemetry is available or needed, how it can be collected and correlated with test runs, and how it could support MageLens [performance auditing](Telemetry-and-Performance).
+MageLens will not weaken tests by adopting non-deterministic approaches. For this reason, a dedicated tester-army/e2e integration, including its associated compatibility and telemetry investigation and implementation, is not planned.
 
-**Completion criterion:** document feasibility, a recommended integration approach, telemetry capabilities and gaps, limitations and follow-up implementation tasks.
+The only planned exception involving non-determinism is [branching for functional tests](Branching), which is already in progress. Branching research and its prototype are complete; integration and qualification remain outstanding. Traditional linear E2E tests remain the intended approach for release testing.
 
-Investigation and implementation have not started.
+## Scope
+
+This decision closes this discovery item; it does not mean tester-army/e2e integration has been implemented or qualified. MageLens can continue its independent [telemetry and performance auditing](Telemetry-and-Performance) work without adopting approaches that weaken test reliability.
