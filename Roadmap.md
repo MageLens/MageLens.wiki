@@ -1,8 +1,8 @@
-MageLens development priorities, with a dedicated proposal for each area. Unless stated otherwise, the initiatives in the table are **planned**; their acceptance criteria describe future work. Branching research and its prototype are complete, with product integration and qualification still outstanding. Completed platform support is recorded under [What exists today](#what-exists-today).
+MageLens development priorities, with a dedicated proposal for each area. Unless stated otherwise, the initiatives in the table are **planned**; their acceptance criteria describe future work. Completed platform support is recorded under [What exists today](#what-exists-today).
 
 | Initiative | Intended outcome | Main gap |
 | --- | --- | --- |
-| [Branching](Branching) | Reuse shared test setup through checkpoints while preserving accurate PHP, JavaScript and template coverage | **Research complete; prototype complete.** Coverage integration, real application qualification, runner compatibility and recovery remain to be delivered |
+| [Branching](Branching) | Reuse shared test setup through checkpoints while preserving accurate PHP, JavaScript and template coverage | **Research complete.** Branching will not be implemented. |
 | [Warden, DDEV and other container environments](Container-Environment-Support) | Run MageLens in existing container environments beyond Mark Shust's Docker Magento, starting with Warden and DDEV | Environment integration, source mapping and coverage collection need adapters and E2E validation |
 | [Symfony-based commerce platform support](Symfony-Commerce-Platform-Support) | Create a separate Symfony-oriented repository supporting Sylius, OroCommerce, Shopware and PrestaShop, with Twig template coverage | Extract shared functionality into `magelens/core`; implement and validate platform-specific integrations and Twig coverage, accounting for each platform’s template system |
 | [Historical image retention](Historical-Image-Retention) | Keep qualified prebuilt images available for older releases while managing registry growth | **Completed in [v1.9.4](https://github.com/MageLens/MageLens/releases/tag/v1.9.4):** version-specific lookup and safe retention implemented in [PR #45](https://github.com/MageLens/MageLens/pull/45) |
@@ -14,7 +14,7 @@ MageLens development priorities, with a dedicated proposal for each area. Unless
 | [One combined report by directory](Unified-Reports) | One directory tree showing PHP, JavaScript and template coverage together | The current overview links to three separate detailed reports |
 | [IDE integration](IDE-Integration) | Run coverage and inspect results from the editor | Reliable execution, source mapping and result import need an integration |
 | [Telemetry and performance auditing](Telemetry-and-Performance) | Explain where time and resources go, and detect regressions | Existing diagnostics do not provide a consistent performance history |
-| [tester-army/e2e support discovery](Tester-Army-E2E-Support) | Discovery completed; dedicated support is not planned | Preserve test determinism; the ongoing functional-test branching initiative is the only planned exception |
+| [tester-army/e2e support discovery](Tester-Army-E2E-Support) | Discovery completed; dedicated support is not planned | Preserve test determinism |
 | [HTML5 markup validity audit](HTML5-Markup-Validity-Audit) | Detect invalid HTML markup in pages exercised by E2E tests | Define validation rules, capture relevant page states and integrate actionable findings into reports |
 | Lightweight HTML snapshots on failure | Preserve the last rendered page HTML so agents can inspect DOM structure, text, attributes and errors alongside screenshots | Capture a small HTML snapshot before cleanup in both runners and associate it with the failed test and attempt |
 | [XML configuration usage coverage](XML-Configuration-Coverage) | Show evidence of XML declarations affecting application behavior | Preserve source provenance through merges and caches and define precise evidence for each configuration family |
@@ -28,6 +28,10 @@ MageLens development priorities, with a dedicated proposal for each area. Unless
 | [OSS-06 — Advanced PHP branch coverage](Advanced-PHP-Branch-Coverage) | Optionally inspect decision outcomes in selected PHP logic | **Medium priority:** qualify collector capabilities, source mapping and measured overhead |
 
 MageLens OSS owns accurate execution collection, portable evidence and deterministic access: SQLite reports, per-test attribution and factual lookups, Git diff coverage, failed-run diagnostics, HTTP/CLI/background collection, validated shard merging, optional PHP branches, XML configuration and EAV usage. Raw evidence, SQLite export and ordinary queries remain available to developers and external AI agents.
+
+## Branching research
+
+MageLens built a checkpoint branching prototype and measured whether reusing shared setup could shorten test runs. In the workloads evaluated, the cost of capturing, restoring and verifying checkpoints outweighed the time saved by replaying less setup. The research did not demonstrate a net runtime benefit, so MageLens will not implement branching.
 
 ## What exists today
 
