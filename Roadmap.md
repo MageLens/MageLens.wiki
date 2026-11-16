@@ -31,7 +31,7 @@ MageLens OSS owns accurate execution collection, portable evidence and determini
 
 ## Branching research
 
-MageLens built a checkpoint branching prototype and measured whether reusing shared setup could shorten test runs. In the workloads evaluated, the cost of capturing, restoring and verifying checkpoints outweighed the time saved by replaying less setup. The research did not demonstrate a net runtime benefit, so MageLens will not implement branching.
+MageLens prototyped checkpoint branching to see whether shared setup could shorten test runs. In one paired trial, the background-capture run took 9.8% longer (46 seconds), with both runs still replaying setup. In two further cases, rerunning a candidate step took 5.4–7.4 seconds. The isolated database capture alone took 7.6 seconds, before restoring anything. Identical test steps could also reach different application states, preventing safe reuse. The prototype showed no verified net time savings, so branching is not planned.
 
 ## What exists today
 
