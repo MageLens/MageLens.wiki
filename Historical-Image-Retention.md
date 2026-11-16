@@ -1,6 +1,6 @@
 [← Roadmap](Roadmap)
 
-**Status: Completed** — implemented in [PR #45](https://github.com/MageLens/MageLens/pull/45), merged into `release/next`. The implementation extends prebuilt image availability beyond the latest release while allowing older images to be retired safely. Availability in a published release depends on that branch being released.
+**Status: Completed and released in [v1.9.4](https://github.com/MageLens/MageLens/releases/tag/v1.9.4)** — implemented in [PR #45](https://github.com/MageLens/MageLens/pull/45). The implementation extends prebuilt image availability beyond the latest release while allowing older images to be retired safely.
 
 ## Retention policy
 
@@ -27,4 +27,4 @@ The workflow fails closed when required information cannot be validated. Explici
 
 ## Validation and rollout
 
-PR #45 reports passing release-image and installer tests, including retirement recovery and installation regressions. The PR did not perform live GHCR cleanup or publish a release. See the [pull request](https://github.com/MageLens/MageLens/pull/45) for implementation details and validation results.
+PR #45 reports passing release-image and installer tests, including retirement recovery and installation regressions. The PR itself did not perform live GHCR cleanup. The implementation is included in v1.9.4; see the [pull request](https://github.com/MageLens/MageLens/pull/45) for implementation details and validation results.
