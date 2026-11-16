@@ -10,7 +10,9 @@ All eight platform, theme and browser runner combinations were qualified end-to-
 
 ## Container images
 
-On Apple Silicon, prebuilt Linux amd64 images from GHCR are not used. Container images are built automatically from source with native ARM64 support, including Cypress 16.2.1 source builds (`DISABLE_SNAPSHOT_REQUIRE=1`). MageLens builds a PHP image from a pinned upstream recipe and uses separate Cypress and Playwright runner images. See [dependency pins](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/dependencies.yaml), [PHP build](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/bin/build-php-image), and [runner images](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/docker/runner/Dockerfile).
+On Apple Silicon, MageLens selects compatible native `linux/arm64` prebuilt PHP and runner images when the release manifest and image inputs match. The [v1.9.4 image manifest](https://github.com/MageLens/MageLens/releases/download/v1.9.4/images.json) includes ARM64 images for PHP, Cypress and Playwright. Unsupported platforms, modified inputs or an intentionally expired release manifest can use a local source build; a missing selected image requires confirmation that the release has expired. Registry, authorization and provenance failures remain errors. See [historical image retention](Historical-Image-Retention) for the release lookup and fallback rules.
+
+The v1.9.4 Cypress runner uses Cypress 16.3.0. MageLens uses a pinned PHP build recipe and separate Cypress and Playwright runner images. See the [v1.9.4 dependency pins](https://github.com/MageLens/MageLens/blob/v1.9.4/dependencies.yaml), [PHP build](https://github.com/MageLens/MageLens/blob/v1.9.4/bin/build-php-image), and [runner images](https://github.com/MageLens/MageLens/blob/v1.9.4/docker/runner/Dockerfile).
 
 The existing policy rejects symlinked coverage sources; source-hash and path-integrity checks remain in place. See [coverage scope](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/docs/coverage.md#coverage-scope).
 
