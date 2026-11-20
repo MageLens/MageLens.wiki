@@ -13,6 +13,7 @@
   - [Telemetry and performance auditing](Telemetry-and-Performance)
   - [tester-army/e2e support (not planned)](Tester-Army-E2E-Support)
   - [HTML5 markup validity audit](HTML5-Markup-Validity-Audit)
+  - [Optional Less CSS Coverage](Optional-Less-CSS-Coverage)
   - [XML configuration usage coverage](XML-Configuration-Coverage)
   - [EAV attribute usage coverage](EAV-Attribute-Usage-Coverage)
   - [Machine readable reports](Machine-readable-reports)
