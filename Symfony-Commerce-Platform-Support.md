@@ -1,29 +1,23 @@
 [← Roadmap](Roadmap)
 
-**Status: planned.** Extend MageLens beyond Magento through a separate Symfony-oriented repository for Sylius, OroCommerce, Shopware and PrestaShop. Extract reusable functionality into `MageLens/Core`, add Twig template coverage, and retain platform-specific integration in adapters. This page is a proposal; no platform or coverage capability described here is complete or qualified.
+**Status: planned.** [MageLens](https://github.com/MageLens/MageLens) and [PHPLens](https://github.com/MageLens/PHPLens) will share platform-independent tooling through [Core](https://github.com/MageLens/Core). PHPLens currently delivers Shopware 6.7 installation and daily commands. Shopware coverage is planned. Sylius, OroCommerce and PrestaShop are future profiles.
 
 ## Goals
 
 - Run functional and end-to-end scenarios and collect useful PHP, JavaScript and template coverage for supported platform profiles.
-- Share the collection, orchestration and reporting behavior that is truly platform-independent between Magento and the new repository.
+- Share the collection, orchestration and reporting behavior that is truly platform-independent between MageLens and PHPLens.
 - Keep installation, application integration and template-engine behavior specific to each platform where needed.
 - Preserve the existing Magento user experience and coverage correctness during extraction.
 
-## Current position
+## Core extraction plan
 
-MageLens already runs Cypress or Playwright with PHP, JavaScript and Magento template coverage. The [coverage guide](https://github.com/MageLens/MageLens/blob/HEAD/docs/coverage.md) describes the current collection and report outputs. Magento paths, theme discovery, commands, fixtures and template instrumentation are examples of application-specific coupling. The exact extraction boundary must be established by auditing the current implementation; a name in the proposed architecture does not imply an existing package.
+| Order | What moves to Core | How we verify it |
+| --- | --- | --- |
+| 1 | Domain validation, Compose project-name selection and workflow locking | Both installers retain their defaults, saved database volumes and checkout ownership checks. |
+| 2 | Pinned Chrome verification and runner results | Exercise the shared code in MageLens and the Shopware storefront and Administration checks. |
+| 3 | Run IDs, PHP source and line verification, JavaScript zero-hit baselines and reporting | A real Shopware plugin records hit and unhit code. MageLens produces equivalent file-level results. |
 
-## Proposed architecture
-
-| Component | Responsibility |
-| --- | --- |
-| `MageLens/Core` | Shared run lifecycle, runner integration, evidence and artifact contracts, reusable collection/reporting and source mapping where independent of a commerce platform |
-| Existing MageLens repository | Magento and Mage-OS environment, installation, theme discovery, fixtures and PHTML integration; consume the shared core while maintaining existing workflows |
-| Separate Symfony-oriented repository | Installation and execution entry points for the new platform profiles; consume the shared core and select the appropriate platform and template adapters |
-| Platform adapters | Discover application roots, configuration, environment, fixture and cleanup behavior, supported versions and platform-specific coverage hooks |
-| Template adapters | Map observed execution to original template sources for each supported engine; expose measurement and limitations explicitly |
-
-`MageLens/Core` is the intended shared component name. Its repository, distribution format, package boundaries, versioning and release process must be decided after the audit; the current project contains components in multiple languages, so a single Composer package should not be assumed to distribute everything.
+Each project pins Core independently. Installation recipes, fixtures, asset discovery and template instrumentation stay with their respective integrations. Magento PHTML/XML and Shopware Twig supply their own evidence and measurement units.
 
 ## Platform profiles
 
@@ -34,7 +28,7 @@ MageLens already runs Cypress or Playwright with PHP, JavaScript and Magento tem
 | Shopware | Qualify its storefront and theme/build workflow, template extensions and cache behavior, and browser coverage collection. |
 | PrestaShop | Investigate the Symfony and legacy parts of the application and the actual template engines used by each selected profile; design additional template support where Twig alone is insufficient. |
 
-Choose supported versions and the first reference platform based on a short feasibility spike. Qualify each platform and version independently; use of Symfony components does not imply identical setup, storefronts or template engines. Do not claim support for a platform until its documented profile passes the acceptance criteria.
+Shopware 6.7 is the first installation profile. Use its storefront to qualify the first coverage integration. Qualify each platform and version independently; use of Symfony components does not imply identical setup, storefronts or template engines. Do not claim support for a platform until its documented profile passes the acceptance criteria.
 
 ## Twig template coverage
 
@@ -48,14 +42,9 @@ PrestaShop and any other profile using a different template engine need separate
 
 ## Delivery sequence
 
-1. **Audit and design:** inventory existing modules, dependencies and Magento assumptions; define shared contracts, compatibility and a first platform profile. Capture baseline Magento coverage and commands before moving code.
-2. **Extract the core:** move proven platform-independent pieces incrementally into `MageLens/Core`; adapt the existing Magento project to consume them. Keep platform-specific discovery, fixtures and instrumentation in the Magento integration.
-3. **Prototype Twig coverage:** implement the smallest useful collector and evidence model on a representative application. Verify source mapping, cache behavior and measurement semantics before expanding.
-4. **Create the new repository:** integrate the core, reference environment, platform adapter, runner and reports. Deliver a repeatable installation and representative functional and E2E suite for the first selected platform.
-5. **Expand by profile:** add Sylius, OroCommerce, Shopware and PrestaShop iteratively, with platform-specific template support as needed. Publish a compatibility matrix backed by passing tests.
-6. **Harden and document:** qualify supported hosts, runners, versions, diagnostics, upgrade paths and release compatibility. Extend the matrix only where evidence exists.
-
-The order is proposed guidance, not a release schedule. The core extraction and initial Twig prototype may inform each other.
+1. Capture both installer baselines and MageLens coverage, then adopt each Core change through the existing commands in both projects.
+2. Extend the working PHPLens installer with one Shopware coverage journey. Prototype Twig source mapping against that storefront.
+3. Qualify further platform and template profiles individually and publish the combinations backed by passing tests.
 
 ## Validation and acceptance criteria
 
@@ -69,9 +58,8 @@ The order is proposed guidance, not a release schedule. The core extraction and 
 
 ## Open decisions and dependencies
 
-- First platform and representative storefront; supported application, PHP and framework versions.
-- Repository name, ownership, distribution and versioning of the shared core and platform adapters.
-- Which existing orchestration, runner, collection and reporting pieces can be extracted without Magento assumptions.
+- Supported application and PHP versions for each additional profile.
+- Core distribution and version compatibility across Bash, Node and PHP.
 - Twig instrumentation method, coverage granularity, mapping for compiled caches and performance overhead.
 - Engine-specific support beyond Twig, especially for PrestaShop profiles.
 - Test environment, fixtures, browser-runner matrix, CI cost and platform-specific installation requirements.
