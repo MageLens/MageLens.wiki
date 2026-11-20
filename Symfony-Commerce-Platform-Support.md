@@ -1,6 +1,6 @@
 [← Roadmap](Roadmap)
 
-**Status: planned.** Extend MageLens beyond Magento through a separate Symfony-oriented repository for Sylius, OroCommerce, Shopware and PrestaShop. Extract reusable functionality into `magelens/core`, add Twig template coverage, and retain platform-specific integration in adapters. This page is a proposal; no platform or coverage capability described here is complete or qualified.
+**Status: planned.** Extend MageLens beyond Magento through a separate Symfony-oriented repository for Sylius, OroCommerce, Shopware and PrestaShop. Extract reusable functionality into `MageLens/Core`, add Twig template coverage, and retain platform-specific integration in adapters. This page is a proposal; no platform or coverage capability described here is complete or qualified.
 
 ## Goals
 
@@ -11,19 +11,19 @@
 
 ## Current position
 
-MageLens already runs Cypress or Playwright with PHP, JavaScript and Magento template coverage. The [coverage guide](https://github.com/MageLens/MageLens/blob/main/docs/coverage.md) describes the current collection and report outputs. Magento paths, theme discovery, commands, fixtures and template instrumentation are examples of application-specific coupling. The exact extraction boundary must be established by auditing the current implementation; a name in the proposed architecture does not imply an existing package.
+MageLens already runs Cypress or Playwright with PHP, JavaScript and Magento template coverage. The [coverage guide](https://github.com/MageLens/MageLens/blob/HEAD/docs/coverage.md) describes the current collection and report outputs. Magento paths, theme discovery, commands, fixtures and template instrumentation are examples of application-specific coupling. The exact extraction boundary must be established by auditing the current implementation; a name in the proposed architecture does not imply an existing package.
 
 ## Proposed architecture
 
 | Component | Responsibility |
 | --- | --- |
-| `magelens/core` | Shared run lifecycle, runner integration, evidence and artifact contracts, reusable collection/reporting and source mapping where independent of a commerce platform |
+| `MageLens/Core` | Shared run lifecycle, runner integration, evidence and artifact contracts, reusable collection/reporting and source mapping where independent of a commerce platform |
 | Existing MageLens repository | Magento and Mage-OS environment, installation, theme discovery, fixtures and PHTML integration; consume the shared core while maintaining existing workflows |
 | Separate Symfony-oriented repository | Installation and execution entry points for the new platform profiles; consume the shared core and select the appropriate platform and template adapters |
 | Platform adapters | Discover application roots, configuration, environment, fixture and cleanup behavior, supported versions and platform-specific coverage hooks |
 | Template adapters | Map observed execution to original template sources for each supported engine; expose measurement and limitations explicitly |
 
-`magelens/core` is the intended shared component name. Its repository, distribution format, package boundaries, versioning and release process must be decided after the audit; the current project contains components in multiple languages, so a single Composer package should not be assumed to distribute everything.
+`MageLens/Core` is the intended shared component name. Its repository, distribution format, package boundaries, versioning and release process must be decided after the audit; the current project contains components in multiple languages, so a single Composer package should not be assumed to distribute everything.
 
 ## Platform profiles
 
@@ -49,7 +49,7 @@ PrestaShop and any other profile using a different template engine need separate
 ## Delivery sequence
 
 1. **Audit and design:** inventory existing modules, dependencies and Magento assumptions; define shared contracts, compatibility and a first platform profile. Capture baseline Magento coverage and commands before moving code.
-2. **Extract the core:** move proven platform-independent pieces incrementally into `magelens/core`; adapt the existing Magento project to consume them. Keep platform-specific discovery, fixtures and instrumentation in the Magento integration.
+2. **Extract the core:** move proven platform-independent pieces incrementally into `MageLens/Core`; adapt the existing Magento project to consume them. Keep platform-specific discovery, fixtures and instrumentation in the Magento integration.
 3. **Prototype Twig coverage:** implement the smallest useful collector and evidence model on a representative application. Verify source mapping, cache behavior and measurement semantics before expanding.
 4. **Create the new repository:** integrate the core, reference environment, platform adapter, runner and reports. Deliver a repeatable installation and representative functional and E2E suite for the first selected platform.
 5. **Expand by profile:** add Sylius, OroCommerce, Shopware and PrestaShop iteratively, with platform-specific template support as needed. Publish a compatibility matrix backed by passing tests.
