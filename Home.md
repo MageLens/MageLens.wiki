@@ -1,4 +1,4 @@
-![MageLens — See what your tests execute. PHP, JavaScript and templates.](https://raw.githubusercontent.com/wiki/VitaliyBoyko/MageLens/images/magelens-header.png)
+![MageLens — See what your tests execute. PHP, JavaScript and templates.](https://raw.githubusercontent.com/wiki/MageLens/MageLens/images/magelens-header.png)
 
 MageLens is a Docker-based development and testing environment for **Magento Open Source and Mage-OS**. Run end-to-end tests with **Cypress or Playwright** and see which PHP, JavaScript and HTML/PHTML templates they execute, while keeping your original source files unchanged.
 
@@ -35,7 +35,7 @@ Two hands-on demonstrations by Vitalii Boiko on [The Guilty Magento Developer](h
 
 ## Explore the project
 
-- **[Get started](https://github.com/VitaliyBoyko/MageLens#quick-start)** — requirements, installation and everyday commands.
-- **[Understand coverage](https://github.com/VitaliyBoyko/MageLens/blob/main/docs/coverage.md)** — measurement details, report interpretation and adding your own scenarios.
+- **[Get started](https://github.com/MageLens/MageLens#quick-start)** — requirements, installation and everyday commands.
+- **[Understand coverage](https://github.com/MageLens/MageLens/blob/HEAD/docs/coverage.md)** — measurement details, report interpretation and adding your own scenarios.
 - **[Follow the roadmap](Roadmap)** — platform compatibility, a combined directory report, IDE integration, telemetry and planned integrations.
-- **[Browse the source](https://github.com/VitaliyBoyko/MageLens)** or **[report an issue](https://github.com/VitaliyBoyko/MageLens/issues)**.
+- **[Browse the source](https://github.com/MageLens/MageLens)** or **[report an issue](https://github.com/MageLens/MageLens/issues)**.
