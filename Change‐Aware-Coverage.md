@@ -18,7 +18,7 @@ Developers need to understand what tests exercised in a particular change withou
 ## Acceptance criteria
 
 - Identify the tested revision, comparison base, source identity and coverage scope.
-- Preserve each collector's measurement semantics, including distinct PHP, JavaScript, template and DOM evidence.
+- Preserve each collector's measurement semantics, including distinct PHP, JavaScript, template, XML and DOM evidence.
 - Do not interpret unsupported syntax, absent collectors or non-executable changes as successfully covered.
 - Explain limitations for configuration, dependency and other changes without reliable execution mappings.
 - Distinguish selected-suite evidence from full-suite evidence, and expose collection completeness.
