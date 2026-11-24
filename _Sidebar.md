@@ -1,5 +1,6 @@
 - [Home](Home)
-- **[Live Hyvä demo report](https://magelens-coverage-demo.wintrywood128.chatgpt.site)**
+- **[Live Playwright demo report](https://magelens-coverage-demo.vitaliyboykostarkon.chatgpt.site/)**
+- **[XML configuration and layout coverage](XML-Configuration-Coverage)**
 - **[🗺️ Roadmap](Roadmap)**
   - ⚪ [Branching (not planned)](Branching)
   - 🟢 [Windows support (completed)](Windows-Compatibility)
@@ -12,18 +13,17 @@
   - 🔵 [CI and Debug modes](CI-and-Debug-Modes)
   - 🔵 [Telemetry and performance auditing](Telemetry-and-Performance)
   - ⚪ [tester-army/e2e support (not planned)](Tester-Army-E2E-Support)
-  - 🔵 [HTML5 markup validity audit](HTML5-Markup-Validity-Audit)
+  - 🟡 [HTML source validation and planned extensions](HTML5-Markup-Validity-Audit)
   - 🔵 [Optional Less CSS Coverage](Optional-Less-CSS-Coverage)
   - 🔵 [Decouple Hyvä and Luma template and JavaScript coverage](Decouple-Hyva-and-Luma-Template-and-JavaScript-Coverage)
   - 🔵 [Email template coverage](Email-Template-Coverage)
-  - 🔵 [XML configuration usage coverage](XML-Configuration-Coverage)
   - 🔵 [EAV attribute usage coverage](EAV-Attribute-Usage-Coverage)
   - 🔵 [Machine readable reports](Machine-readable-reports)
-  - 🔵 [Per-Test Full-Stack Coverage](https://github.com/MageLens/MageLens/wiki/Per%E2%80%90Test-Full%E2%80%90Stack-Coverage)
+  - 🟡 [Per-test attribution and planned queries](https://github.com/MageLens/MageLens/wiki/Per%E2%80%90Test-Full%E2%80%90Stack-Coverage)
   - 🔵 [Change-Aware Coverage](https://github.com/MageLens/MageLens/wiki/Change%E2%80%90Aware-Coverage)
   - 🔵 [Coverage Diagnostics for Failed Runs](https://github.com/MageLens/MageLens/wiki/Coverage-Diagnostics-for-Failed-Runs)
-  - 🔵 [CLI and Background Process Coverage](https://github.com/MageLens/MageLens/wiki/CLI-and-Background-Process-Coverage)
+  - 🟡 [CLI and background process coverage](https://github.com/MageLens/MageLens/wiki/CLI-and-Background-Process-Coverage)
   - 🔵 [Parallel Coverage Collection and Merging](https://github.com/MageLens/MageLens/wiki/Parallel-Coverage-Collection-and-Merging)
   - 🔵 [Advanced PHP Branch Coverage](https://github.com/MageLens/MageLens/wiki/Advanced-PHP-Branch-Coverage)
 
-<sub>🔵 Planned · 🟢 Completed · ⚪ Not planned</sub>
+<sub>🔵 Planned · 🟡 Partially implemented · 🟢 Completed · ⚪ Not planned</sub>
