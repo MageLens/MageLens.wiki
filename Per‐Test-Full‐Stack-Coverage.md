@@ -1,6 +1,7 @@
 [← Roadmap](Roadmap)
 
-**Status:** Planned  
+**Status:** Per-attempt collection implemented. Published navigation and SQLite queries are planned.
+
 **Priority:** High  
 **Initiative:** OSS-01
 
@@ -8,9 +9,11 @@
 
 Aggregate coverage shows what the suite executed, but not which scenarios produced that evidence. Developers and external AI agents need to navigate from source code to relevant tests and from a test to the code it exercised.
 
+When the Cypress, Playwright or CLI tests finish, their attempt IDs tie covered PHP lines, JavaScript and template counters, and XML declarations to the tests that exercised them. The run writes private data to `coverage/attribution/`, including separate retry attempts and explicitly unattributed work. The HTML demo and published report exclude these files. [Per-test attribution guide](https://github.com/MageLens/MageLens/blob/HEAD/docs/coverage.md#per-test-attribution)
+
 ## Goals
 
-- Associate individual E2E tests with PHP, JavaScript and template execution.
+- Associate individual tests with PHP, JavaScript, template and XML evidence.
 - Preserve stable test identities, parameterization, runner information and separate retry attempts.
 - Correlate HTTP requests and browser contexts with their originating test attempts.
 - Expose these relationships through the [SQLite report and deterministic queries](Machine-readable-reports).
@@ -26,7 +29,7 @@ Aggregate coverage shows what the suite executed, but not which scenarios produc
 
 ## Dependencies and related work
 
-Coordinate collection contracts with the SQLite schema, [failed-run diagnostics](Coverage-Diagnostics-for-Failed-Runs) and [validated shard merging](Parallel-Coverage-Collection-and-Merging). [Change-aware coverage](https://github.com/MageLens/MageLens/wiki/Change%E2%80%90Aware-Coverage) consumes observed test-to-code relationships. Future [XML](XML-Configuration-Coverage) and [EAV](EAV-Attribute-Usage-Coverage) usage should retain test and attempt identity wherever their collectors support it; [background work](CLI-and-Background-Process-Coverage) requires reliable job or message correlation.
+Coordinate collection contracts with the SQLite schema, [failed-run diagnostics](Coverage-Diagnostics-for-Failed-Runs) and [validated shard merging](Parallel-Coverage-Collection-and-Merging). [Change-aware coverage](https://github.com/MageLens/MageLens/wiki/Change%E2%80%90Aware-Coverage) consumes observed test-to-code relationships. [XML](XML-Configuration-Coverage) hits inherit the attempt of the collected request or CLI command. Planned [EAV](EAV-Attribute-Usage-Coverage) usage should retain test and attempt identity where supported; [background work](CLI-and-Background-Process-Coverage) requires reliable job or message correlation.
 
 ## Nuances
 
