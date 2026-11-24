@@ -11,7 +11,7 @@ Large suites need independently executed shards while retaining one trustworthy 
 ## Goals
 
 - Provide supported collection and merge interfaces for independent shards.
-- Combine compatible PHP, JavaScript and template execution records.
+- Combine compatible PHP, JavaScript, template and XML records.
 - Keep user-directed sharding compatible with existing CI systems.
 
 ## Acceptance criteria
