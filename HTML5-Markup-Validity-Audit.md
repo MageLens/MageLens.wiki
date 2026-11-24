@@ -1,11 +1,11 @@
 [← Roadmap](Roadmap)
 
-**Status: planned.** Add HTML5 markup validity auditing to pages exercised by MageLens E2E tests.
+**Implemented for captured HTML source.** In Cypress, call `cy.mageLensValidateHtml()`. In Playwright, call the `mageLensValidateHtml(page)` fixture. Both fetch the current URL with the test session and validate its HTML after the suite finishes. Open **Reports → HTML validation** for page, test, rule and response location. The capture request also contributes PHP and XML runtime evidence. [Usage and report details](https://github.com/MageLens/MageLens/blob/HEAD/docs/coverage.md#html-validation)
 
-Investigate a validator and integration approach for both Cypress and Playwright. Cover server-rendered HTML and selected DOM states after interactions, reporting those inputs separately so validation can distinguish original markup from the browser's processed document.
+## Remaining work
+
+Investigate capturing selected DOM states after interactions and reporting them separately from server-rendered source. The existing audit uses the original HTML response.
 
 The audit should identify issues such as invalid nesting, duplicate IDs and invalid attributes. Findings should include the page, test or captured state, severity and useful location details, with links to originating templates where reliable mapping is available. Present findings alongside the [combined report](Unified-Reports), while keeping markup validity separate from coverage percentages.
 
 **Completion criteria:** document the validation scope and rules, verify detection with valid and invalid fixtures, produce actionable findings for both runners, and define configurable warning/failure behavior and explicit exclusions.
-
-Investigation and implementation have not started.
