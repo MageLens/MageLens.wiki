@@ -1,12 +1,15 @@
 [← Roadmap](Roadmap)
 
-**Status:** Planned  
+**Status:** Explicit CLI test collection implemented. Wider background worker coverage is planned.
+
 **Priority:** High  
 **Initiative:** OSS-04
 
 ## Motivation
 
 Important Magento behavior occurs outside HTTP requests, including queue consumers, scheduled jobs, indexing and explicit CLI operations.
+
+Explicit CLI tests already run Magento CLI and n98-magerun2 commands with run and attempt attribution. The [XML report](XML-Configuration-Coverage) distinguishes cron schedule evaluation, handler entry and completion. See the [CLI test guide](https://github.com/MageLens/MageLens/blob/HEAD/docs/coverage.md#cli-tests) for commands and fixtures.
 
 ## Goals
 
