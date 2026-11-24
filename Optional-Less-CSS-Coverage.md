@@ -19,7 +19,7 @@ Hyvä uses [Tailwind CSS](https://docs.hyva.io/hyva-themes/working-with-tailwind
 - Capture browser-observed stylesheet usage across navigations and exercised UI states, including responsive layouts and dynamically loaded styles.
 - Support Cypress and Playwright where their browser integrations allow reliable collection. Publish a runner/browser compatibility matrix and mark unsupported combinations explicitly.
 - Preserve generated asset identity and source/build identity. Show unmapped CSS separately when source maps are absent, stale or ambiguous; never invent LESS source coverage.
-- Report stylesheet totals and used/unused ranges with a documented denominator and measurement unit. Keep generated CSS measurements distinct from mapped source evidence and from PHP, JavaScript and template metrics.
+- Report stylesheet totals and used/unused ranges with a documented denominator and measurement unit. Keep generated CSS measurements distinct from mapped source evidence and from PHP, JavaScript, template and XML metrics.
 - Integrate CSS results into the coverage dashboard and the planned combined directory report. Optional machine-readable exports should reuse the same evidence.
 - Reuse test/attempt identity from per-test coverage where supported, keeping shared or unattributed evidence explicit.
 
