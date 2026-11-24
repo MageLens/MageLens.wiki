@@ -1,6 +1,6 @@
 - [Home](Home)
 - **[Live Playwright demo report](https://magelens-coverage-demo.vitaliyboykostarkon.chatgpt.site/)**
-- **[XML coverage](XML-Configuration-Coverage)**
+- 🟢 **[XML coverage](XML-Configuration-Coverage#what-magelens-measures)**
 - **[🗺️ Roadmap](Roadmap)**
   - ⚪ [Branching (not planned)](Branching)
   - 🟢 [Windows support (completed)](Windows-Compatibility)
@@ -17,7 +17,7 @@
   - 🔵 [Optional Less CSS Coverage](Optional-Less-CSS-Coverage)
   - 🔵 [Decouple Hyvä and Luma template and JavaScript coverage](Decouple-Hyva-and-Luma-Template-and-JavaScript-Coverage)
   - 🔵 [Email template coverage](Email-Template-Coverage)
-  - 🟡 [XML coverage extensions](XML-Configuration-Coverage#proposed-delivery)
+  - 🔵 [XML coverage extensions](XML-Configuration-Coverage#proposed-delivery)
   - 🔵 [EAV attribute usage coverage](EAV-Attribute-Usage-Coverage)
   - 🔵 [Machine readable reports](Machine-readable-reports)
   - 🟡 [Per-test attribution and planned queries](https://github.com/MageLens/MageLens/wiki/Per%E2%80%90Test-Full%E2%80%90Stack-Coverage)
