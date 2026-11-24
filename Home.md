@@ -1,16 +1,16 @@
-![MageLens — See what your tests execute. PHP, JavaScript and templates.](https://raw.githubusercontent.com/wiki/MageLens/MageLens/images/magelens-header.png)
+![MageLens — See what your tests execute.](https://raw.githubusercontent.com/wiki/MageLens/MageLens/images/magelens-header.png)
 
-MageLens is a Docker-based development and testing environment for **Magento Open Source and Mage-OS**. Run end-to-end tests with **Cypress or Playwright** and see which PHP, JavaScript and HTML/PHTML templates they execute, while keeping your original source files unchanged.
+MageLens is a Docker-based development and testing environment for **Magento Open Source and Mage-OS**. Run end-to-end tests with **Cypress or Playwright** to see which PHP lines, JavaScript statements and HTML/PHTML template expressions they execute. The **[XML coverage report](XML-Configuration-Coverage)** in MageLens 1.10.0 shows which Magento configuration and layout declarations affected those journeys.
 
 Work with **Luma or Hyvä**, watch tests through the live browser viewer, and inspect coverage to find the application behavior your tests have missed. PHP, Composer, Node and the browser tooling run in containers.
 
-> **[View the live Hyvä demo report →](https://magelens-coverage-demo.wintrywood128.chatgpt.site)** — PHP, JavaScript and template coverage from a Hyvä CSP storefront with 98 passing Playwright tests.
+> **[Open the live Playwright coverage report](https://magelens-coverage-demo.vitaliyboykostarkon.chatgpt.site/)** to explore XML, PHP, JavaScript and template results from the same run.
 
 ## Why MageLens?
 
 MageLens grew out of a real-world Magento project with **600+ E2E tests**, where coverage helped uncover forgotten features, broken functionality, and legacy template overrides the tests never exercised.
 
-It makes those gaps visible across PHP, JavaScript and templates, with **low coverage overhead and near-native performance** observed in that project.
+The team observed **low coverage overhead and near-native performance** while measuring PHP, JavaScript and templates on that project.
 
 ## Watch MageLens in action
 
