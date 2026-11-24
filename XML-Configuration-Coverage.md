@@ -10,16 +10,26 @@ Browse to an original XML file and open **Declaration details**. A measured line
 
 ## What MageLens measures
 
-| XML source | Evidence recorded during a test |
-| --- | --- |
-| `config.xml` and Admin `system.xml` | A scoped read consumes an effective default, website or store value. An Admin configuration field earns credit when Magento renders it. |
-| `events.xml` | Magento enters the registered observer's `execute()` method. The source registration and configuration area identify the observer even when several registrations use the same PHP class. |
-| `di.xml` | Before, around and after plugin callbacks reached, preferences selected, virtual types used, constructor arguments applied and configured object lifetimes used. The report retains area and source attribution. |
-| Layout and page layout XML | Magento applies a supported instruction or renders its result. For example, block creation, block HTML rendering, template selection and successful template execution have distinct evidence. Handles, moves, removals, containers, arguments and page configuration have their own rules. [Layout inventory](https://github.com/MageLens/MageLens/blob/HEAD/tests/layout-xml-inventory.md) |
-| Standalone Admin UI components | Native creation, preparation, data-provider execution and configuration delivery for supported fields, columns and data sources. Browser evidence distinguishes bound markup, a button action and an AJAX grid reload. |
-| `routes.xml` and `webapi.xml` | Storefront/Admin route and module selection, controller entry, and synchronous REST route selection, permission decision and service entry. SOAP, bulk/async REST and GraphQL routing are outside this adapter. |
-| `acl.xml` and `menu.xml` | Magento checks an ACL resource or renders a menu entry. Following that entry requires browser navigation tied to its link and destination response. |
-| `crontab.xml` | Evaluation of a literal schedule, handler entry, and successful or failed completion are separate observations. A directly invoked job can exercise the handler without evaluating the XML schedule. |
+The dots describe which capabilities MageLens implements. The colors in an individual run’s report describe what that run exercised.
+
+| Status in 1.10.0 | XML source or capability | What you can measure |
+| --- | --- | --- |
+| 🟢 Implemented | `config.xml` | Reads of effective default, website and store values that can be traced to their XML source. |
+| 🟢 Implemented | Admin `system.xml` | Configuration fields Magento renders when a test opens the corresponding Admin settings page. |
+| 🟢 Implemented | `events.xml` | Entry into a registered observer’s `execute()` method, attributed to its registration and area. |
+| 🟢 Implemented | `di.xml` | Plugin callbacks reached, preferences selected, virtual types constructed, constructor arguments applied and configured object lifetimes used. Production DI requires compiled provenance. |
+| 🟢 Implemented | Layout and page layout XML | Supported handles, blocks, containers, moves, removals, arguments and page configuration. Block creation, HTML rendering and template execution have separate evidence. [Declaration-level limits](https://github.com/MageLens/MageLens/blob/HEAD/tests/layout-xml-inventory.md) |
+| 🟢 Implemented | Standalone Admin UI component XML | Native creation and preparation, data-provider execution and configuration delivery for supported fields, columns and data sources. The browser records rendering, actions and grid reloads separately. |
+| 🟢 Implemented | Storefront and Admin `routes.xml` | Native route and module selection, followed separately by entry into the selected controller. |
+| 🟡 Partial | API routing in `webapi.xml` | Synchronous REST route selection, permission decisions and service entry. SOAP, asynchronous and bulk REST are outside the current collector. GraphQL routing is also unmeasured. |
+| 🟢 Implemented | `acl.xml` and `menu.xml` | Native ACL checks and menu entries rendered or followed. Navigation is linked to the emitted menu item and destination response. |
+| 🟢 Implemented | `crontab.xml` | Literal schedule evaluation, handler entry and handler completion. Directly invoking a job can exercise its handler independently of its schedule. |
+| 🟡 Partial | Background process coverage | Explicit Magento CLI tests and supported cron effects are measured. Per-message queue attribution and indexer-worker XML usage remain planned. |
+| 🔵 Planned | `extension_attributes.xml` | Runtime consumption of extension-attribute declarations. |
+| 🔵 Planned | Declarative schema (`db_schema.xml`) | Distinguish schema interpretation, comparison, planned DDL and applied DDL during setup or upgrade. |
+| 🔵 Planned | Queue and indexer XML | Attribute a message processed or an indexer run to its source declarations. |
+| 🔵 Planned | [Unused settings detector](#unused-settings-detector) | Find potentially unused configuration across module defaults, database values and deployment configuration. |
+| 🔵 Planned | [Unused database triggers detector](#unused-database-triggers-detector) | Inventory triggers and investigate which ones fire during measured scenarios. |
 
 Open the declaration details for area-specific outcomes, overrides, cache-only evidence and unsupported effects. Warm-up contributes zero hits. Supported observer and DI registrations can be measured in a GraphQL request even though GraphQL routing itself is outside the routing adapter. The [coverage guide](https://github.com/MageLens/MageLens/blob/HEAD/docs/coverage.md#xml-configuration-coverage) describes the individual evidence rules.
 
