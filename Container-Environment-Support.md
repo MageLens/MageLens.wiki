@@ -15,7 +15,7 @@ Add Warden and DDEV integrations while retaining support for Mark Shust's contai
 | Environment selection | Identify the environment and project explicitly; check prerequisites and report unsupported configurations before changing anything |
 | Commands and services | Map application and runner commands to the selected environment, respecting its service lifecycle and project boundaries |
 | Networking and viewer | Resolve the storefront URL and HTTPS configuration from browser containers; provide access to the read-only runner viewer |
-| Coverage and paths | Enable PHP, JavaScript and template collection; map container paths back to original project files without changing source bytes or PHP line numbers |
+| Coverage and paths | Enable PHP, JavaScript, template and XML collection; map container paths back to original project files without changing source bytes or PHP line numbers |
 | Project preservation | Preserve existing configuration, dependencies, credentials and data; isolate fixtures and restore temporary instrumentation after failures or cancellation |
 
 ## Acceptance criteria
