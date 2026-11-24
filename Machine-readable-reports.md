@@ -26,7 +26,7 @@ The HTML reports are designed for humans. Developers and AI agents need direct a
 
 ## Nuances
 
-- Keep PHP lines, JavaScript statements and branches, template execution, and DOM presence distinct.
+- Keep PHP lines, JavaScript statements and branches, template execution, XML runtime effects and DOM presence distinct.
 - Distinguish **uncovered**, **unsupported**, **excluded**, and **unknown**. Missing or incomplete evidence must never become zero coverage.
 - Execution does not prove assertions or correctness. Expose hit counts and test-to-code relationships only where actually collected.
 - Validate source identity before interpreting locations or comparing runs; regression claims require compatible scope and measurements.
