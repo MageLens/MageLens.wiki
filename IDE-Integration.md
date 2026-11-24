@@ -4,7 +4,7 @@
 
 ## Current position and opportunity
 
-MageLens already exposes a shared `./bin/run-coverage` command and generates PHP Clover XML at `coverage/php/clover.xml`, JavaScript coverage data, template results and a summary. The PHP exporter identifies sources under `/source`, while the editable project lives under `src/`; reliable path mapping is therefore central to integration. See the [PHP exporter](https://github.com/MageLens/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/docker/php/report.php) and [coverage command](https://github.com/MageLens/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/bin/run-coverage).
+MageLens already exposes a shared `./bin/run-coverage` command and generates PHP Clover XML at `coverage/php/clover.xml`, JavaScript coverage data, template results, an [XML configuration and layout report](XML-Configuration-Coverage) and a summary. The PHP exporter identifies sources under `/source`, while the editable project lives under `src/`; reliable path mapping is therefore central to integration. See the [PHP exporter](https://github.com/MageLens/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/docker/php/report.php) and [coverage command](https://github.com/MageLens/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/bin/run-coverage).
 
 PhpStorm is a useful first candidate: it supports external Clover coverage suites, and MageLens already links to the author's Magento PhpStorm plugin, whose documented features include Magento navigation and CLI-wrapper discovery. Extending that plugin versus creating a separate integration still requires a design decision. Neither source establishes a completed MageLens integration. [PhpStorm coverage documentation](https://www.jetbrains.com/help/phpstorm/running-test-with-coverage.html), [existing plugin](https://github.com/VitaliyBoyko/magento2-phpstorm-plugin).
 
@@ -23,7 +23,7 @@ Prototype PHP Clover import with a source-mapping adapter. Verify that clicking 
 | Concurrency and stop | Respect the workflow lock; propagate cancellation so collection and fixture cleanup can complete, then report the actual exit state |
 | Source mapping | Translate container/report paths to local or WSL project paths, preserving source hashes and rejecting paths outside the project |
 | Result import | Import only completed, valid runs; show the last successful result as stale when files change or a later run fails |
-| Coverage presentation | Reuse the shared model for directory totals and file navigation; keep PHP, JavaScript, template and DOM meanings distinct |
+| Coverage presentation | Reuse the shared model for directory totals and file navigation; keep PHP, JavaScript, template, XML and DOM measurements distinct |
 
 The current command runs the installed suite. Per-file, per-test and automatic-on-save execution are separate future capabilities: an IDE must not present them as supported merely by wrapping the CLI.
 
