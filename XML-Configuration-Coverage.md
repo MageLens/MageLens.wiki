@@ -21,7 +21,7 @@ Browse to an original XML file and open **Declaration details**. A measured line
 | `acl.xml` and `menu.xml` | Magento checks an ACL resource or renders a menu entry. Following that entry requires browser navigation tied to its link and destination response. |
 | `crontab.xml` | Evaluation of a literal schedule, handler entry, and successful or failed completion are separate observations. A directly invoked job can exercise the handler without evaluating the XML schedule. |
 
-Open the declaration details for area-specific outcomes, overrides, cache-only evidence and unsupported effects. Warm-up contributes zero hits. Supported observer and DI registrations can be measured in a GraphQL request even though GraphQL routing itself is outside the routing adapter. The [coverage guide](https://github.com/MageLens/MageLens/blob/HEAD/docs/coverage.md#reports-and-artifacts) describes the individual evidence rules.
+Open the declaration details for area-specific outcomes, overrides, cache-only evidence and unsupported effects. Warm-up contributes zero hits. Supported observer and DI registrations can be measured in a GraphQL request even though GraphQL routing itself is outside the routing adapter. The [coverage guide](https://github.com/MageLens/MageLens/blob/HEAD/docs/coverage.md#xml-configuration-coverage) describes the individual evidence rules.
 
 ## Proposed delivery
 
