@@ -1,22 +1,31 @@
-[← Roadmap](Roadmap)
+[← Wiki home](Home) · [Roadmap](Roadmap)
 
-**Status: planned; investigation complete.** Add a fourth coverage report showing how XML configuration declarations contribute to observed application behavior in Magento Open Source and Mage-OS. The investigation establishes a proposed approach, not an implemented collector or a performance result.
+This report requires **MageLens 1.10.0 or later** and supports Magento Open Source and Mage-OS. [Check the latest release](https://github.com/MageLens/MageLens/releases/latest). [Browse the demo’s XML source tree](https://magelens-coverage-demo.vitaliyboykostarkon.chatgpt.site/xml/index.html) or see the [coverage guide](https://github.com/MageLens/MageLens/blob/HEAD/docs/coverage.md#xml-configuration-coverage).
 
-## Intended outcome
+## Open the report
 
-Inventory XML in the selected application scope and report usage of meaningful declarations, such as plugins, observers, DI bindings, layout instructions and schema elements. Show original source locations, effective origins and overrides, and the evidence associated with each declaration. Link the proposed `coverage/xml/index.html` from the coverage overview.
+On an existing installation, check `.runtime/install-profile` and rerun `./install.sh` with the same platform, theme and runner flags to install the collector. Run `./bin/run-coverage`, open the URL printed on success, and choose **XML configuration lines**. The local entry point is `coverage/xml/index.html`. For production-mode DI coverage, first run `./bin/deploy-production` to record the compiled configuration's origins.
 
-A declaration's state and evidence must remain distinct: an active declaration may be unobserved; a disabled or overridden one is still visible. Reading or merging XML is weaker evidence than applying or invoking a declaration, and a passing test does not establish that the behavior was asserted. Unsupported files, ambiguous mappings and uncollected phases must be identified as **unmeasured**, not counted as covered or uncovered. Percentages must disclose their supported denominator.
+Browse to an original XML file and open **Declaration details**. A measured line is covered when at least one declaration on it produced a recorded effect. Amber means a line contains both covered and missed declarations. Unsupported lines and ambiguous origins are marked unmeasured and excluded from the percentage. An eligible declaration with no observed effect stays uncovered. The report also gives declaration-level totals, including a separate layout breakdown. Loading or merging a file alone earns no coverage.
 
-Inventory every XML file in scope, including custom files, but do not promise precise semantic coverage for arbitrary third-party XML. Each configuration family needs an adapter with a defined unit and evidence rule. Use installed files and dependencies to determine scope; classify files by their reader, location, root and schema rather than a filename allowlist.
+## What MageLens measures
+
+| XML source | Evidence recorded during a test |
+| --- | --- |
+| `config.xml` and Admin `system.xml` | A scoped read consumes an effective default, website or store value. An Admin configuration field earns credit when Magento renders it. |
+| `events.xml` | Magento enters the registered observer's `execute()` method. The source registration and configuration area identify the observer even when several registrations use the same PHP class. |
+| `di.xml` | Before, around and after plugin callbacks reached, preferences selected, virtual types used, constructor arguments applied and configured object lifetimes used. The report retains area and source attribution. |
+| Layout and page layout XML | Magento applies a supported instruction or renders its result. For example, block creation, block HTML rendering, template selection and successful template execution have distinct evidence. Handles, moves, removals, containers, arguments and page configuration have their own rules. [Layout inventory](https://github.com/MageLens/MageLens/blob/HEAD/tests/layout-xml-inventory.md) |
+| Standalone Admin UI components | Native creation, preparation, data-provider execution and configuration delivery for supported fields, columns and data sources. Browser evidence distinguishes bound markup, a button action and an AJAX grid reload. |
+| `routes.xml` and `webapi.xml` | Storefront/Admin route and module selection, controller entry, and synchronous REST route selection, permission decision and service entry. SOAP, bulk/async REST and GraphQL routing are outside this adapter. |
+| `acl.xml` and `menu.xml` | Magento checks an ACL resource or renders a menu entry. Following that entry requires browser navigation tied to its link and destination response. |
+| `crontab.xml` | Evaluation of a literal schedule, handler entry, and successful or failed completion are separate observations. A directly invoked job can exercise the handler without evaluating the XML schedule. |
+
+Open the declaration details for area-specific outcomes, overrides, cache-only evidence and unsupported effects. Warm-up contributes zero hits. Supported observer and DI registrations can be measured in a GraphQL request even though GraphQL routing itself is outside the routing adapter. The [coverage guide](https://github.com/MageLens/MageLens/blob/HEAD/docs/coverage.md#reports-and-artifacts) describes the individual evidence rules.
 
 ## Proposed delivery
 
-1. **Inventory and provenance.** Discover XML, preserve original source locations and build stable declaration IDs. Reconstruct effective configuration using the platform's actual merge and conversion rules, including out-of-scope providers that can override in-scope declarations. Track module order, area, store, theme, source signatures, compiled metadata and relevant overrides. Detect stale or ambiguous mappings, including configuration changes during tests.
-2. **Prove the core collectors.** Start with plugins, observers, DI and extension attributes. Record actual calls or consumption at version-checked hook points, distinguishing registrations that share PHP classes. Verify equivalent semantic results with warm and cold caches and with developer and compiled DI. Instrument disposable runtime copies; preserve original application and vendor files and exclude collector code from application coverage.
-3. **Expand by configuration family.** Add adapters for routes and API mappings, layout and UI components, configuration paths, ACL and menus, and other supported families. Each adapter must distinguish selection, application and execution where applicable. Keep unknown and unsupported XML visible without granting credit for loading it.
-4. **Collect setup and background work separately.** Add explicit CLI and worker collection for schema setup, cron, queues and indexers. For declarative schema, distinguish interpretation, comparison, planned and applied DDL, and assertions; test fresh installs, upgrades and idempotent reruns in isolation. Correlate individual jobs or messages rather than attributing shared worker activity to a browser test.
-5. **Integrate reporting and validation.** Reuse existing scope and run controls, prepare zero-hit metadata before warm-up, and collect current-run evidence afterward. Add optional test/attempt correlation for Cypress and Playwright. Publish only after run and manifest identities, record completeness, unchanged sources and successful tests are verified; preserve cleanup on failure or interruption. Present runtime, setup and lifecycle evidence separately, with filters and source drill-down.
+Additional configuration families need a defined measurement unit and a runtime observation that can be traced to the original declaration. Extension attributes, declarative schema, queues and indexers remain areas for further work. For schema changes, track interpretation, comparison, planned DDL and applied DDL separately. Broader worker support requires correlation to the individual job or message and explicit treatment of ambiguous or uncollected work.
 
 ## Unused settings detector
 
@@ -36,21 +45,14 @@ Inventory every XML file in scope, including custom files, but do not promise pr
 - Report observed triggers, triggers not observed in the measured scenarios, and unmeasured or ambiguous triggers separately, with the evidence and collection limitations. Account for triggers created or dropped during setup, reindexing or mode changes. A trigger not observed during tests may still be required in production or for infrequent operations.
 - Keep detection advisory: never alter or remove triggers automatically. Validate with fired and unfired triggers, multiple triggers on a table, transaction rollback, indexer mode changes and incomplete collection.
 
-## Completion criteria
+## Validation for future adapters
 
-- Eligible unvisited declarations remain visible at zero when their collector works; unsupported, uncollected and stale or ambiguous results remain visibly unmeasured. Disabled and overridden declarations retain their state and origins.
-- Adversarial fixtures verify attribution for shared implementations, overrides, disabled registrations, bypassed plugin chains, virtual types, extension attributes, cached configuration and unvisited layout/UI instructions. Fresh and warm caches produce equivalent semantic usage for the same configuration.
-- Isolated setup and background scenarios distinguish planned work from execution, including dry runs, failed operations, undelivered messages and unexecuted jobs. Unknown XML and collector failures cannot silently inflate results.
-- Both platforms, all three storefront profiles and both runners pass the full integration suite and extended twelve-combination isolated E2E matrix; source integrity, run isolation, cleanup and report publication checks remain intact.
-- Paired benchmarks measure incremental server latency, suite time, CPU, memory, preparation, evidence volume and report generation across warm and cold caches, reused metadata, DI modes and workers. Evaluate an initial target of at most 5% additional warm-run suite time and p95 server time; this target is proposed, not measured.
+Each adapter needs fixtures for eligible but unvisited declarations, shared implementations, overrides, caches and ambiguous origins. Setup and background adapters also need isolated runs for dry runs, failures and unfinished work. Validate current platform and runner combinations and measure incremental latency, suite time, memory and report size before making performance claims.
 
-The initial prototype remains partial until the supported families have functioning evidence contracts and the required accuracy and performance checks pass. Coordinate report presentation with [one combined report by directory](Unified-Reports) and benchmarking with [telemetry and performance auditing](Telemetry-and-Performance).
+The original feasibility study reviewed Magento Open Source 2.4.8-p5 and Mage-OS 2.3.0 on 28 October 2026. It proposed measuring whether warm suite time and p95 server time remain within 5% of the baseline.
 
-Investigation baseline: Magento Open Source 2.4.8-p5 and Mage-OS 2.3.0, reviewed on 28 October 2026. Source inspection identified candidate hooks and merge behavior; no collector, runtime benchmark or E2E validation was performed.
+## Related work
 
-## Related coverage evidence work
-
-This remains an OSS initiative. [Per-test full-stack coverage](https://github.com/MageLens/MageLens/wiki/Per%E2%80%90Test-Full%E2%80%90Stack-Coverage) should associate supported observed XML usage with the originating test and attempt, including request or process context. Preserve the distinctions between a declaration existing and being effective, configuration being loaded and behavior being invoked, and setup work being planned and applied. Unsupported or ambiguous attribution must remain explicit.
-
-[CLI and background process coverage](CLI-and-Background-Process-Coverage) supplies the shared process boundaries and job/message correlation for the setup and background phase above. It does not replace the XML-family evidence contracts. Expose these relationships through the [SQLite report](Machine-readable-reports). [Failed-run diagnostics](Coverage-Diagnostics-for-Failed-Runs) may retain available, clearly labelled observations separately from successful report publication; the existing completeness and success gates remain intact.
-
+- [Per-test attribution](Per‐Test-Full‐Stack-Coverage) associates observed XML declarations with the attempt of their collected PHP request or CLI command.
+- [CLI and background process coverage](CLI-and-Background-Process-Coverage) tracks extensions for additional process boundaries and job or message correlation.
+- [Combined directory view](Unified-Reports), [machine-readable reports](Machine-readable-reports) and [telemetry](Telemetry-and-Performance) track further reporting and benchmarking work.
