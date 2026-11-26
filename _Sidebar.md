@@ -10,7 +10,7 @@
   - 🟢 [Historical image retention (completed)](Historical-Image-Retention)
   - 🔵 [One combined report by directory](Unified-Reports)
   - 🔵 [IDE integration](IDE-Integration)
-  - 🔵 [CI and Debug modes](CI-and-Debug-Modes)
+  - 🔵 [Fast and Debug modes (LLM-to-TDD)](CI-and-Debug-Modes)
   - 🔵 [Telemetry and performance auditing](Telemetry-and-Performance)
   - ⚪ [tester-army/e2e support (not planned)](Tester-Army-E2E-Support)
   - 🟡 [HTML source validation and planned extensions](HTML5-Markup-Validity-Audit)
