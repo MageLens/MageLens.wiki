@@ -8,6 +8,7 @@
   - 🔵 [Warden, DDEV and other container environments](Container-Environment-Support)
   - 🔵 [Symfony commerce platform support](Symfony-Commerce-Platform-Support)
   - 🟢 [Historical image retention (completed)](Historical-Image-Retention)
+  - 🔵 [Unified Report](Unified-Report)
   - 🔵 [One combined report by directory](Unified-Reports)
   - 🔵 [IDE integration](IDE-Integration)
   - 🔵 [Fast and Debug modes (LLM-to-TDD)](CI-and-Debug-Modes)
