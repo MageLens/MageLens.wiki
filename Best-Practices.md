@@ -1,15 +1,5 @@
 These practices keep MageLens scenarios reliable, fast and useful as executable documentation. They apply to Cypress and Playwright; the selector guidance also applies to application JavaScript in general.
 
-## Glossary
-
-| Term | Question it answers | Checkout example |
-| --- | --- | --- |
-| **Functional test** | Does the feature behave as specified for these inputs? | When the payment provider declines a payment, checkout shows the shopper a decline message. A functional run can supply that response through a mock. |
-| **End-to-end (E2E) test** | Does the whole journey work across the systems it uses? | The shopper submits the order, Magento calls the payment provider’s sandbox, and the shopper sees the outcome returned through that integration. |
-| **Acceptance test** | Does the result satisfy an agreed business requirement? | If a payment is declined, the shopper sees a message and can choose another payment method. The assertions check both parts of that criterion. |
-
-The same checkout scenario can verify an acceptance criterion on a pull request and again during a release. “Acceptance” describes why the scenario exists. The run policy below determines which systems participate.
-
 ## 1. Use stable IDs and attributes for behavior
 
 Prefer stable, meaningful IDs and dedicated attributes such as `data-action` or `data-testid` when locating elements. Avoid CSS classes as JavaScript hooks or test selectors: a styling change should not break application behavior or a customer journey test.
@@ -132,3 +122,13 @@ Run a preflight check after fixture setup and before the first scenario. Look up
 - **Mutable fixture.** Use the fixture helper to restore the worker’s copy to its baseline and verify the result. If the reset is incomplete, block the suite. Keep the per-scenario reset in place so each scenario starts with its own expected state.
 
 Test the preflight check itself with a disposable fixture. Change an immutable field and verify that the suite cannot start. Restore the field and verify that the check passes. For a mutable fixture, make the same change and verify that the reset restores the baseline.
+
+## Glossary
+
+| Term | Question it answers | Checkout example |
+| --- | --- | --- |
+| **Functional test** | Does the feature behave as specified for these inputs? | When the payment provider declines a payment, checkout shows the shopper a decline message. A functional run can supply that response through a mock. |
+| **End-to-end (E2E) test** | Does the whole journey work across the systems it uses? | The shopper submits the order, Magento calls the payment provider’s sandbox, and the shopper sees the outcome returned through that integration. |
+| **Acceptance test** | Does the result satisfy an agreed business requirement? | If a payment is declined, the shopper sees a message and can choose another payment method. The assertions check both parts of that criterion. |
+
+The same checkout scenario can verify an acceptance criterion on a pull request and again during a release. “Acceptance” describes why the scenario exists. [Practice 12](#12-run-functional-tests-on-every-pull-request-and-e2e-tests-on-releases) explains how the provider setup changes between runs.
