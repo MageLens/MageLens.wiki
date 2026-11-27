@@ -1,5 +1,15 @@
 These practices keep MageLens scenarios reliable, fast and useful as executable documentation. They apply to Cypress and Playwright; the selector guidance also applies to application JavaScript in general.
 
+## Glossary
+
+| Term | Question it answers | Checkout example |
+| --- | --- | --- |
+| **Functional test** | Does the feature behave as specified for these inputs? | When the payment provider declines a payment, checkout shows the shopper a decline message. A functional run can supply that response through a mock. |
+| **End-to-end (E2E) test** | Does the whole journey work across the systems it uses? | The shopper submits the order, Magento calls the payment provider’s sandbox, and the shopper sees the outcome returned through that integration. |
+| **Acceptance test** | Does the result satisfy an agreed business requirement? | If a payment is declined, the shopper sees a message and can choose another payment method. The assertions check both parts of that criterion. |
+
+The same checkout scenario can verify an acceptance criterion on a pull request and again during a release. “Acceptance” describes why the scenario exists. The run policy below determines which systems participate.
+
 ## 1. Use stable IDs and attributes for behavior
 
 Prefer stable, meaningful IDs and dedicated attributes such as `data-action` or `data-testid` when locating elements. Avoid CSS classes as JavaScript hooks or test selectors: a styling change should not break application behavior or a customer journey test.
@@ -16,7 +26,9 @@ Keep seed definitions in version-controlled files and create only the records ea
 
 Looking up an existing fixture is usually cheaper than creating it again. Products are a common example, but the same pattern applies to customers, categories, rules and other test objects.
 
-Normalize the expected fixture attributes, serialize them in a stable order, and hash that definition to obtain a repeatable lookup key. Include every value that changes the required behavior, such as product type, attribute set, website scope, price, stock and options. Hash the expected baseline, not whatever state a previous test left behind.
+Give each fixture a meaningful name in the spec, such as `inStockSimpleProduct`. In the fixture helper, resolve defaults and hash the full expected fixture definition, including nested values such as website assignments, stock and product options. Serialize object keys in a consistent order and preserve list order wherever it affects behavior. Compute the hash before adding generated identifiers so the same definition produces the same key on every run.
+
+Use that hash in the stored object’s lookup identifier. For example, the spec requests `inStockSimpleProduct`, and the helper creates or finds the product by SKU `ml-<fixture-hash>`. For an object without a SKU, use a hash-derived unique code or name that the application can search. A changed fixture definition gets a new key. If a test changes the stored object, the helper can still use the original key to find it and restore the declared baseline. For mutable fixtures shared across parallel runs, include the worker’s namespace in the stored identifier, for example `ml-<worker>-<fixture-hash>`.
 
 | Fixture contract | Preparation pattern |
 | --- | --- |
@@ -100,3 +112,16 @@ A core change needs scenarios for each supported configuration that changes the 
 5. **Green again.** Add a scenario for each meaningful gap. For the coupon example, apply it to an ineligible cart, assert that the shopper sees the rejection, and verify that the total stays the same. Fix any defect the new test exposes, then rerun the affected scenarios and collect fresh coverage.
 
 For LLM-assisted TDD, keep the acceptance criteria, failing assertion, implementation and coverage review in the same conversation so the agent can use the evidence from each run. The [MageLens TDD guide](https://magelens.dev/guides/test-driven-development/) includes the prompts for each stage.
+
+## 12. Run functional tests on every pull request and E2E tests on releases
+
+Keep one version of each merchant journey. Run the same spec with the same shopper actions and business assertions in both modes. Configure the third-party integrations in the test environment so the spec can run in either mode.
+
+| When | How to run the journey |
+| --- | --- |
+| **Every pull request — functional** | Run the real storefront and Magento application with deterministic third-party responses. For example, use TestLibrary’s WireMock replay for shipping quotes and payment decisions. An unexpected provider request should fail the run so a missing mapping is visible. |
+| **Each release — E2E** | Run the release journeys against the integrated application. Connect every third-party provider exercised by the journey to its authorized sandbox and use the provider’s supported test data. This exercises the actual request, response and callbacks the journey depends on. |
+
+For example, use the same declined-payment spec in both runs. On the PR, the payment mock returns a decline. On the release, a sandbox test card triggers the decline. Both runs assert that the shopper sees the decline message and can select another payment method.
+
+See the [TestLibrary guide to provider replay and sandbox E2E](https://github.com/MageLens/TestLibrary/blob/main/functional-proxy/README.md#functional-acceptance-and-end-to-end-tests) for a worked example.
