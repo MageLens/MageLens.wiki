@@ -27,5 +27,7 @@
   - 🟡 [CLI and background process coverage](https://github.com/MageLens/MageLens/wiki/CLI-and-Background-Process-Coverage)
   - 🔵 [Parallel Coverage Collection and Merging](https://github.com/MageLens/MageLens/wiki/Parallel-Coverage-Collection-and-Merging)
   - 🔵 [Advanced PHP Branch Coverage](https://github.com/MageLens/MageLens/wiki/Advanced-PHP-Branch-Coverage)
+- **[🛠️ Troubleshooting](Troubleshooting)**
+  - [GitHub Actions fails without an error message](Troubleshooting#github-actions-fails-without-an-error-message)
 
 <sub>🔵 Planned · 🟡 Partially implemented · 🟢 Completed · ⚪ Not planned</sub>
