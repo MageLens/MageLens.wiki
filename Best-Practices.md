@@ -82,3 +82,21 @@ await expect(page.getByText('Thank you for your purchase!', { exact: true })).to
 ```
 
 If a Cypress test also needs to inspect the order response, register an intercept before submitting the order and wait on its alias. Keep the confirmation assertion so the test checks what the shopper sees.
+
+## 10. Scope acceptance tests to the merchant’s installation
+
+When extending Magento or Mage-OS, start with the journeys the merchant depends on. Typical examples include placing an order with an enabled payment method, handling the last unit in stock, and letting a signed-in customer find the order in their account. Choose scenarios and failure paths from the merchant’s acceptance criteria.
+
+Prioritize custom modules in `app/code` and the installed extensions that change those journeys, including modules installed through Composer under `vendor/`. Exercise core behavior wherever the journey depends on it. A merchant acceptance suite does not need a test for every feature shipped in `vendor/`.
+
+A core change needs scenarios for each supported configuration that changes the expected behavior. A merchant project can use one version-controlled snapshot of its deployed configuration as the baseline and update it when the merchant changes a setting. For example, core inventory tests may need to exercise backorders both enabled and disabled. For a store that always disables backorders, test that a shopper can order the last unit and that the next shopper sees it as unavailable. Add another configuration case when the merchant actually uses it, for example on a second website.
+
+## 11. Use test-driven development and check coverage before finishing
+
+1. **Red.** Write a Cypress or Playwright scenario for one acceptance criterion. Run it against the current application and confirm the assertion fails because the required behavior is missing. Resolve fixture or setup errors first. If the behavior already works, keep the passing test as regression coverage.
+2. **Implement.** Make the smallest application change that satisfies the criterion. Preserve the assertion that demonstrated the failure.
+3. **Green.** Rerun the scenario and confirm it passes. Run the existing tests affected by the change.
+4. **Check coverage.** Inspect a fresh MageLens report for the changed module or theme. Check that the scenario exercised the intended code and look for a missed customer outcome. For example, a passing discount test can exercise the coupon success path while leaving the rejection path untouched.
+5. **Green again.** Add a scenario for each meaningful gap. For the coupon example, apply it to an ineligible cart, assert that the shopper sees the rejection, and verify that the total stays the same. Fix any defect the new test exposes, then rerun the affected scenarios and collect fresh coverage.
+
+For LLM-assisted TDD, keep the acceptance criteria, failing assertion, implementation and coverage review in the same conversation so the agent can use the evidence from each run. The [MageLens TDD guide](https://magelens.dev/guides/test-driven-development/) includes the prompts for each stage.
