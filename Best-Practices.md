@@ -119,9 +119,16 @@ Keep one version of each merchant journey. Run the same spec with the same shopp
 
 | When | How to run the journey |
 | --- | --- |
-| **Every pull request — functional** | Run the real storefront and Magento application with deterministic third-party responses. For example, use TestLibrary’s WireMock replay for shipping quotes and payment decisions. An unexpected provider request should fail the run so a missing mapping is visible. |
+| **Every pull request — functional** | Run the real storefront and Magento application with deterministic third-party responses. For example, use WireMock to replay responses for shipping quotes and payment decisions. An unexpected provider request should fail the run so a missing mapping is visible. |
 | **Each release — E2E** | Run the release journeys against the integrated application. Connect every third-party provider exercised by the journey to its authorized sandbox and use the provider’s supported test data. This exercises the actual request, response and callbacks the journey depends on. |
 
 For example, use the same declined-payment spec in both runs. On the PR, the payment mock returns a decline. On the release, a sandbox test card triggers the decline. Both runs assert that the shopper sees the decline message and can select another payment method.
 
-See the [TestLibrary guide to provider replay and sandbox E2E](https://github.com/MageLens/TestLibrary/blob/main/functional-proxy/README.md#functional-acceptance-and-end-to-end-tests) for a worked example.
+## 13. Run fixture self-tests before launching the suite
+
+Run a preflight check after fixture setup and before the first scenario. Look up each fixture used by the run using its expected hash-derived identifier, then compare the stored fields and relationships with the declared baseline. The SKU can still match even if a previous test changed the product’s price or website assignment.
+
+- **Immutable fixture.** If a stored value differs, fail preflight and block the suite until the discrepancy is fixed. Report the fixture name, lookup key, changed field, and expected and actual values. Keep the record available for diagnosis. For example, if `inStockSimpleProduct` has a baseline price of 20 and the stored price is 15, report both values and stop before checkout runs.
+- **Mutable fixture.** Use the fixture helper to restore the worker’s copy to its baseline and verify the result. If the reset is incomplete, block the suite. Keep the per-scenario reset in place so each scenario starts with its own expected state.
+
+Test the preflight check itself with a disposable fixture. Change an immutable field and verify that the suite cannot start. Restore the field and verify that the check passes. For a mutable fixture, make the same change and verify that the reset restores the baseline.
