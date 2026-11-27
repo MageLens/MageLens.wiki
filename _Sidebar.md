@@ -29,5 +29,6 @@
   - 🔵 [Advanced PHP Branch Coverage](https://github.com/MageLens/MageLens/wiki/Advanced-PHP-Branch-Coverage)
 - **[🛠️ Troubleshooting](Troubleshooting)**
   - [GitHub Actions fails without an error message](Troubleshooting#github-actions-fails-without-an-error-message)
+- **[📘 Best Practices](Best-Practices)**
 
 <sub>🔵 Planned · 🟡 Partially implemented · 🟢 Completed · ⚪ Not planned</sub>
