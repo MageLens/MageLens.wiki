@@ -123,6 +123,14 @@ Run a preflight check after fixture setup and before the first scenario. Look up
 
 Test the preflight check itself with a disposable fixture. Change an immutable field and verify that the suite cannot start. Restore the field and verify that the check passes. For a mutable fixture, make the same change and verify that the reset restores the baseline.
 
+## 14. Keep databases and E2E credentials out of Git
+
+Keep database files and SQL dumps out of the repository, including dumps from test and sandbox environments. Commit the data patches and synthetic fixture definitions that rebuild the test database from a fresh installation.
+
+Store database passwords, test-account passwords and provider API keys in the CI secret store. Sandbox credentials follow the same rule. For release E2E runs, inject each credential as an environment variable only into the step or service that needs it. For example, a GitHub Actions step can map `PAYMENT_API_KEY` to `${{ secrets.PAYMENT_SANDBOX_API_KEY }}` in its `env` block. On another CI runner, use its secret store to populate the equivalent environment variable. Keep secret values out of workflow files, test logs and report artifacts.
+
+PR functional runs use WireMock and can run without provider sandbox credentials. [Using secrets in GitHub Actions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)
+
 ## Glossary
 
 | Term | Question it answers | Checkout example |
