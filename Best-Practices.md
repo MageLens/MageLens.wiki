@@ -6,9 +6,9 @@ Prefer stable, meaningful IDs and dedicated attributes such as `data-action` or 
 
 For example, select `#checkout-submit` or `[data-action="place-order"]` instead of `.btn.primary.large`. Keep these identifiers stable across visual redesigns and put repeated selectors in shared helpers.
 
-## 2. Install from scratch and keep the database tiny
+## 2. Install from scratch and keep the test database small
 
-Build the test environment from a fresh installation. Avoid both full database dumps and shortened production dumps as the foundation of the suite.
+Build the test environment from a fresh installation. Avoid both full database dumps and trimmed production dumps as the foundation of the suite.
 
 Keep seed definitions in version-controlled files and create only the records each scenario needs through fixtures and setup helpers. Make the initial state explicit and reproducible, including the configuration and relationships the scenario relies on. A small database makes setup, lookups and debugging easier and avoids hidden dependencies on historical store data.
 
@@ -35,7 +35,7 @@ When behavior changes, update its executable scenario. Minimize prose that merel
 
 ## 5. Prioritize customer journeys and acceptance criteria
 
-Aim to cover **100% of the agreed customer journeys and acceptance criteria**, including important failure paths and acceptance behavior. Do not chase 100% code coverage as an end in itself.
+Cover **every agreed customer journey and acceptance criterion**, including important failure paths. Do not chase 100% code coverage as an end in itself.
 
 Use coverage to discover behavior that the suite may have missed. A high percentage is useful evidence, but it does not prove that a customer can complete a journey or that the correct outcome was asserted.
 
@@ -53,7 +53,7 @@ Do not mock, suppress or ignore JavaScript errors to make a test pass, including
 
 Do not add blanket exception handlers, silence `console.error`, or introduce vendor-error allowlists. An ignored error can also hide a relevant regression and leave a broken storefront behind a green test result.
 
-Report third-party errors upstream with a reproducible case and get the defect fixed. Update the dependency or apply a verified fix; keep the error detection active. No compromises on errors.
+Report third-party errors upstream with a reproducible case and get the defect fixed. Update the dependency or apply a verified fix; keep the error detection active.
 
 ## 8. Deliver application data changes through data patches
 
@@ -64,3 +64,21 @@ Run the same installation and upgrade process in tests, on teammates' environmen
 Declare prerequisite patches explicitly in `getDependencies()`. For example, a patch that assigns a new product attribute to an attribute set should depend on the patch that creates that attribute. Keep the ordering in the patches themselves so installation does not rely on filenames, incidental execution order or a teammate remembering a manual step.
 
 Keep persistent application changes in data patches and disposable scenario data in the fixture lifecycle described above.
+
+## 9. Wait for an observable outcome
+
+After placing an order, assert that the shopper sees the order confirmation. A fixed delay can expire before checkout finishes on a slow run and wastes time on a fast one.
+
+For a storefront that displays “Thank you for your purchase!”, both runners can retry the assertion until the confirmation appears.
+
+```js
+// Cypress
+cy.contains('Thank you for your purchase!').should('be.visible')
+```
+
+```js
+// Playwright
+await expect(page.getByText('Thank you for your purchase!', { exact: true })).toBeVisible()
+```
+
+If a Cypress test also needs to inspect the order response, register an intercept before submitting the order and wait on its alias. Keep the confirmation assertion so the test checks what the shopper sees.
