@@ -131,6 +131,12 @@ Store database passwords, test-account passwords and provider API keys in the CI
 
 PR functional runs use WireMock and can run without provider sandbox credentials. [Using secrets in GitHub Actions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)
 
+## 15. Prepare browser fixtures outside coverage
+
+Keep Cypress and Playwright specs, support files, and fixture setup in JavaScript or TypeScript where supported. Share the fixture definitions and find-or-create helpers across runners. Use Magento or extension Web APIs where they support the operation. For gaps, use an existing JavaScript database helper or `n98-magerun2` against the local test database.
+
+Seed and verify the data before `./bin/run-coverage` starts. Fixture requests and commands can execute application code. Keeping that execution outside the collection window keeps coverage attributable to the behavior the tests exercise. Avoid invoking custom PHP scripts from browser tests. `Test/MageLens/hooks.php` is an optional compatibility mechanism for existing suites and is deprecated for new browser test setup.
+
 ## Glossary
 
 | Term | Question it answers | Checkout example |
