@@ -1,16 +1,33 @@
 [← Roadmap](Roadmap)
 
-**Status: planned.** Make slow runs explainable and performance regressions measurable, while distinguishing MageLens overhead from the behavior of the application under test.
+**🟡 Local measurements shipped in [v1.11.1](https://github.com/MageLens/MageLens/releases/tag/v1.11.1).** Historical comparisons, regression budgets and application profiling remain planned.
 
-## Current position and gap
+## Measure a coverage run
 
-MageLens records a run ID and start time, browser results, warm-up diagnostics, and PHP collection/cache metadata. The command already separates preparation, warm-up, collection and report generation, which provides useful measurement boundaries. See [run preparation](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/bin/prepare.cjs), [run orchestration](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/bin/run-coverage) and [PHP reporting](https://github.com/VitaliyBoyko/MageLens/blob/86599434e9596235d3432c39225a6ea1219ebed6/docker/php/report.php).
+From the installation directory (`compose/` in a checkout), run
 
-These artifacts are not yet a common stage-timing model or a persistent performance history. Preparation replaces the contents of `coverage/`, so historical measurements need a deliberately separate store. Existing warm-up diagnostics are useful for failures but should not be mistaken for a complete performance audit.
+```bash
+./bin/run-coverage --include-machine-report --measure
+sqlite3 -readonly coverage/report.sqlite
+```
 
-## Proposed scope
+`--measure` requires `--include-machine-report`. In SQLite, check where the run spent its time.
 
-Start with local measurements of the MageLens workflow and a repeatable benchmark procedure. Add application request/page measurements as a separate, clearly labelled layer. Optional remote export can follow once the local schema and controls are useful; it is not required to benefit from telemetry.
+```sql
+SELECT stage, outcome, ROUND(duration_ms / 1000.0, 1) AS seconds
+FROM measurement_stages
+ORDER BY sequence;
+```
+
+The `run` row spans the stages and cleanup. Avoid adding it to the individual durations. Use `measurement_environment` to check the platform, theme, runner, resources and dependency pins. Check `measurement_sizes` for raw and total coverage bytes. Unavailable values are `NULL`.
+
+Once the measurement writer starts, recorded observations can survive a later failure or interruption. An early failure may leave no database. Copy the file elsewhere before the next run replaces the local coverage output.
+
+[Measurement reference](https://github.com/MageLens/MageLens/blob/v1.11.1/compose/docs/coverage.md#run-measurements) · [Stage measurements](https://github.com/MageLens/MageLens/issues/96)
+
+## Proposed follow-ups
+
+Retain comparable runs outside `coverage/` with explicit retention and export controls. Use the local measurements as a baseline for repeatable benchmarks. Request timings, resource sampling and remote export need separate design and overhead checks.
 
 | Measurement | Question it should answer |
 | --- | --- |
@@ -22,14 +39,6 @@ Start with local measurements of the MageLens workflow and a repeatable benchmar
 
 Record units, collection method and availability for each metric. Missing observations are unknown, not zero. Request timing is an end-to-end observation; it does not by itself identify a slow PHP function or SQL query.
 
-## Proposed implementation
-
-1. Add a versioned local event/summary format correlated with the coverage run ID. Record stage start/end, duration, outcome and relevant configuration. Use monotonic clocks for durations and wall-clock timestamps for ordering.
-2. Capture setup and failure paths as well as successful runs. Preserve useful events if warm-up, collection, rendering or cleanup fails. Performance-data errors must be visible without rewriting the coverage result.
-3. Store bounded history outside the directory cleared by coverage preparation. Provide retention and explicit export controls, with links back to the corresponding report when retained.
-4. Add comparable benchmark baselines and a report showing stage changes, repeated-run variation and configured regression budgets.
-5. Add optional application observations and resource sampling after measuring their own overhead. Keep any later profiler or remote exporter an explicit extension.
-
 Use an allowlist for telemetry fields. By default, keep data local and omit credentials, request bodies, query strings, customer information and raw environment values. Describe precisely what an optional export includes. These boundaries are part of the feature design, not a reason to block ordinary local measurements.
 
 ## Performance audit method
@@ -40,7 +49,7 @@ Measure telemetry-on versus telemetry-off overhead first. To estimate coverage i
 
 Set timing and memory budgets only after establishing baselines. Start regression reporting in advisory mode, investigate noise, and gate releases only on agreed reproducible budgets. Keep failed functional or coverage-integrity checks independently failing.
 
-## Acceptance criteria
+## Acceptance criteria for performance history
 
 - Every measured run has correlated stage durations and outcomes, including interrupted and failed stages where capture is possible.
 - History survives the next coverage run and follows a documented retention limit.
@@ -51,4 +60,4 @@ Set timing and memory budgets only after establishing baselines. Start regressio
 
 ## Decisions and dependencies
 
-Agree on the first metrics, retention policy and benchmark hosts before selecting regression thresholds or an export backend. Windows and macOS investigations should contribute baselines early. Share run identity and navigation with [the combined report](Unified-Reports) and [IDE integration](IDE-Integration), while keeping timing results separate from coverage percentages.
+Agree on the retention policy and benchmark hosts before selecting regression thresholds or an export backend. Windows and macOS investigations should contribute baselines early. Share run identity and navigation with [the combined report](Unified-Reports) and [IDE integration](IDE-Integration), while keeping timing results separate from coverage percentages.
