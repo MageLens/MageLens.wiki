@@ -1,10 +1,33 @@
 ![MageLens — See what your tests execute.](https://raw.githubusercontent.com/wiki/MageLens/MageLens/images/magelens-header.png)
 
-MageLens is a Docker-based development and testing environment for **Magento Open Source and Mage-OS**. Run end-to-end tests with **Cypress or Playwright** to see which PHP lines, JavaScript statements and HTML/PHTML template expressions they execute. The **[XML coverage report](XML-Configuration-Coverage)** in MageLens 1.10.0 shows which Magento configuration and layout declarations affected those journeys.
+MageLens shows which PHP lines, JavaScript statements, HTML/PHTML expressions and [XML declarations](XML-Configuration-Coverage) your Magento Open Source or Mage-OS tests exercise. [v1.11.1 is the latest stable release](https://github.com/MageLens/MageLens/releases/tag/v1.11.1).
 
-Work with **Luma or Hyvä**, watch tests through the live browser viewer, and inspect coverage to find the application behavior your tests have missed. PHP, Composer, Node and the browser tooling run in containers.
+**[Explore the live Cypress and Playwright reports](https://magelens.github.io/MageLens/)** to compare the same 11 journeys on Luma. Open **By directory** to see a module across languages, **By test** to inspect one attempt, or **By language** to explore a single collector.
 
-> **[Open the live Playwright coverage report](https://magelens-coverage-demo.vitaliyboykostarkon.chatgpt.site/)** to explore XML, PHP, JavaScript and template results from the same run.
+## Try the demo in one command
+
+With [Docker Compose and the prerequisites](https://github.com/MageLens/MageLens/blob/v1.11.1/README.md#requirements) ready, run this in an empty directory for a disposable local store.
+
+```bash
+bash -c "$(wget -qO- https://raw.githubusercontent.com/MageLens/MageLens/main/bootstrap.sh)" -- --demo
+```
+
+From a Git checkout, run `./install.sh --demo` in `compose/` instead. MageLens installs Magefan Blog 2.12.4 and [SampleTests v2.1.0](https://github.com/MageLens/SampleTests/releases/tag/v2.1.0), runs the tests and prints the coverage report URL. **Each test prepares its data on demand.** Rerun with `./bin/run-coverage` and open `coverage/index.html`.
+
+## Choose your environment
+
+| Setup | How to start |
+| --- | --- |
+| [Docker Compose](https://github.com/MageLens/MageLens/blob/v1.11.1/README.md#docker-compose) | Choose Magento Open Source or Mage-OS, Luma or Hyvä CSP, and Cypress or Playwright. Compose includes a live browser viewer. |
+| [Warden or DDEV](Container-Environment-Support) | Run Playwright coverage against your existing local store. The adapters restore services after the run. [Cypress support](https://github.com/MageLens/MageLens/issues/172) is planned. |
+
+**PHP 8.4 and 8.5** are available for Compose on AMD64 and ARM64. New installations default to 8.5. Pass `--php 8.4` or `--php 8.5` to choose a version. Reinstalling keeps the saved selection.
+
+## Explore the results
+
+- [Browse the unified report](Unified-Report) or [find every file in a module](Unified-Reports).
+- [Query coverage in SQLite](Machine-readable-reports) with `./bin/run-coverage --include-machine-report`. Add [`--measure`](Telemetry-and-Performance) to capture stage timings.
+- [Inspect a failed run](Coverage-Diagnostics-for-Failed-Runs) using test outcomes, screenshots and HTML snapshots.
 
 ## Why MageLens?
 
@@ -36,6 +59,7 @@ Two hands-on demonstrations by Vitalii Boiko on [The Guilty Magento Developer](h
 ## Explore the project
 
 - **[Get started](https://github.com/MageLens/MageLens#quick-start)** — requirements, installation and everyday commands.
-- **[Understand coverage](https://github.com/MageLens/MageLens/blob/HEAD/docs/coverage.md)** — measurement details, report interpretation and adding your own scenarios.
-- **[Follow the roadmap](Roadmap)** — platform compatibility, a combined directory report, IDE integration, telemetry and planned integrations.
+- **[Understand coverage](https://github.com/MageLens/MageLens/blob/v1.11.1/compose/docs/coverage.md)** — measurement details, report interpretation and adding your own scenarios.
+- **[Follow the roadmap](Roadmap)** — supported environments, shipped features and remaining work.
+- **[Upgrade a Git checkout](https://github.com/MageLens/MageLens/blob/v1.11.1/README.md#upgrade-an-installed-git-checkout)** — move an older installation into `compose/` before updating.
 - **[Browse the source](https://github.com/MageLens/MageLens)** or **[report an issue](https://github.com/MageLens/MageLens/issues)**.
