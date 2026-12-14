@@ -135,7 +135,11 @@ PR functional runs use WireMock and can run without provider sandbox credentials
 
 Keep Cypress and Playwright specs, support files, and fixture setup in JavaScript or TypeScript where supported. Share the fixture definitions and find-or-create helpers across runners. Use Magento or extension Web APIs where they support the operation. For gaps, use an existing JavaScript database helper or `n98-magerun2` against the local test database.
 
-Seed and verify the data before `./bin/run-coverage` starts. Fixture requests and commands can execute application code. Keeping that execution outside the collection window keeps coverage attributable to the behavior the tests exercise. Avoid invoking custom PHP scripts from browser tests. `Test/MageLens/hooks.php` is an optional compatibility mechanism for existing suites and is deprecated for new browser test setup.
+**Prepare data on demand.** Each test creates or finds the records it needs and verifies them before the browser navigates. Keep those requests and commands separate from measured traffic. Setup can execute application code and inflate the coverage attributed to a journey.
+
+In the [Blog demo](Home#try-the-demo-in-one-command), SampleTests prepares each journey in the PHP container without browser coverage cookies or CLI collection flags. Run `./install.sh --demo` from `compose/` for the first run and `./bin/run-coverage` for reruns. Both commands handle fixture preparation automatically. [Browser fixture guide](https://github.com/MageLens/MageLens/blob/v1.11.1/compose/docs/coverage.md#prepare-browser-fixtures)
+
+Avoid invoking custom PHP scripts from browser tests. `Test/MageLens/hooks.php` is an optional compatibility mechanism for existing suites and is deprecated for new browser test setup.
 
 ## Glossary
 
