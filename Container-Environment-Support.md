@@ -1,31 +1,37 @@
 [← Roadmap](Roadmap)
 
-**Status: planned.** Extend MageLens beyond Mark Shust's Docker Magento containers, starting with Warden and DDEV, so teams can run coverage in their existing local development environments.
+**🟢 Available in [v1.11.1](https://github.com/MageLens/MageLens/releases/tag/v1.11.1) with Playwright.** Run coverage against an existing local Magento Open Source or Mage-OS store in Warden or DDEV. For a fresh store, Cypress or the one-command demo, use [Docker Compose](https://github.com/MageLens/MageLens/blob/v1.11.1/README.md#docker-compose).
 
-## Current position and gap
+## Before you start
 
-MageLens currently extends Mark Shust's Docker Magento services and uses its tools for application commands. Supporting other environments requires adapting service discovery, command execution, networking, PHP instrumentation and source paths. See the [current environment setup](https://github.com/MageLens/MageLens/blob/1540eb215b166985b459b0aac18da5ba69755c96/README.md) and [Compose configuration](https://github.com/MageLens/MageLens/blob/1540eb215b166985b459b0aac18da5ba69755c96/compose.yaml).
+1. Download the [release source archive](https://github.com/MageLens/MageLens/releases/tag/v1.11.1) and extract it **outside** the store. Run the commands below from the extracted `compose/` directory.
+2. Start a bind-mounted development store with working HTTPS. Use Magento developer mode. Disable `full_page` and `block_html` caches, static file signing, asset merging, minification and bundling.
+3. Put Playwright specs in MageLens’s `playwright/e2e/` or a store module’s `Test/Playwright/`. Import the [MageLens Playwright fixture](https://github.com/MageLens/MageLens/blob/v1.11.1/compose/docs/coverage.md#use-your-project) so the browser run collects coverage.
 
-## Proposed scope
+## Warden
 
-Add Warden and DDEV integrations while retaining support for Mark Shust's containers. Let developers attach MageLens to an existing local Magento Open Source or Mage-OS project without migrating its database or replacing its development stack. Use a shared integration contract so additional container environments can be supported later.
+Set `WARDEN_VARNISH=0` and stop Varnish for this store. Have `flock` available and run as the same numeric user as Warden PHP. Pass the directory containing the Warden `.env`.
 
-| Area | Required behavior |
-| --- | --- |
-| Environment selection | Identify the environment and project explicitly; check prerequisites and report unsupported configurations before changing anything |
-| Commands and services | Map application and runner commands to the selected environment, respecting its service lifecycle and project boundaries |
-| Networking and viewer | Resolve the storefront URL and HTTPS configuration from browser containers; provide access to the read-only runner viewer |
-| Coverage and paths | Enable PHP, JavaScript, template and XML collection; map container paths back to original project files without changing source bytes or PHP line numbers |
-| Project preservation | Preserve existing configuration, dependencies, credentials and data; isolate fixtures and restore temporary instrumentation after failures or cancellation |
+```bash
+./bin/warden-coverage /absolute/path/to/warden-store
+```
 
-## Acceptance criteria
+## DDEV
 
-- Warden and DDEV each have a documented setup and daily coverage workflow with explicit supported versions and prerequisites.
-- Isolated E2E tests validate each supported platform, theme and runner combination for every declared environment, including Cypress and Playwright.
-- Shared scenarios produce comparable coverage evidence across environments, retaining fresh run IDs, zero-hit baselines, warm-up separation and source-integrity checks.
-- Failed, interrupted, skipped or incomplete runs cannot publish successful reports; cleanup and browser recovery work without removing existing project data or unrelated resources.
-- The existing Mark Shust workflow continues to pass the complete required E2E matrix.
+Use a bind mount with Mutagen disabled and no existing sync session or volume. Start the project with `ddev start`. Have `flock` or Perl available and run as the same user as DDEV. Pass the Magento root containing `.ddev/config.yaml`.
 
-## Decisions and dependencies
+```bash
+./bin/ddev-coverage /absolute/path/to/ddev-store
+```
 
-Choose the first supported Warden and DDEV versions and define how MageLens adds collectors and browser runners to each environment. Keep collection and report semantics shared across integrations, and coordinate source mapping with [IDE integration](IDE-Integration). Additional environments can follow once the integration contract is validated.
+## Results and recovery
+
+The first run prepares coverage tooling. Both adapters temporarily restart services and restore them when the run finishes. Open `coverage/index.html` in the MageLens project. The live viewer is available in Compose only. If an interruption leaves restoration incomplete, wait for the run to stop and repeat the same adapter command with `--restore`.
+
+## Tested scope and remaining work
+
+The [v1.11.1 release checks](https://github.com/MageLens/MageLens/actions/runs/49160070972) exercised Warden 0.16.1 and DDEV 1.25.6 in separate Linux jobs with Mage-OS, PHP 8.4, Luma and Playwright. The [eight Compose combinations](Roadmap#what-exists-today) have their own qualification.
+
+🔵 [Cypress on existing stores](https://github.com/MageLens/MageLens/issues/172) remains open. Future adapters should reuse the [environment adapter](https://github.com/MageLens/Core/tree/v0.3.0/environmentAdapter), preserve the store and original source paths, keep warm-up separate and verify service restoration after failures.
+
+[Full setup instructions](https://github.com/MageLens/MageLens/blob/v1.11.1/README.md#use-an-existing-store) · [Unified report](Unified-Report)
