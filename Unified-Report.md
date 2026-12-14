@@ -1,17 +1,17 @@
 [← Roadmap](Roadmap)
 
-**🔵 Planned**
+**🟢 Available in [v1.11.1](https://github.com/MageLens/MageLens/releases/tag/v1.11.1).** Open `coverage/index.html` or a [live demo report](https://magelens.github.io/MageLens/). Switch views at the top of the report to answer a different question about the same run.
 
-Unified Report will give every HTML coverage report the look and feel of the existing PHP report (`coverage/php/index.html`). A reader who knows how to find an uncovered PHP line should be able to follow the same steps to find an uncovered JavaScript statement, XML declaration or template expression.
+| Question | View | What to look for |
+| --- | --- | --- |
+| Which parts of this module did we exercise? | [By directory](Unified-Reports) | Browse PHP, JavaScript, templates and XML together. Open a file to see its original source. |
+| Which code did this journey reach? | [By test](https://github.com/MageLens/MageLens/wiki/Per%E2%80%90Test-Full%E2%80%90Stack-Coverage) | Pick a browser or CLI attempt. Retries are separate. Shared activity has its own view. |
+| What did a particular collector measure? | By language | Browse a collector’s tree, then follow its native report link for statements, functions, branches or XML declaration details. |
 
-## Shared package
+Search within the current directory, sort rows, or use the home icon to return to the overview. Source highlighting and navigation work offline when the report bundle stays together. Keep the full coverage directory private. To share the standalone summary, run `./bin/export-coverage` and send `coverage/share.html`.
 
-MageLens and PHPLens will use **Unified Report** from its own top-level directory, `unified-report/`, in MageLens Core. Each collector will supply file paths, coverage counts and units, source annotations, and warnings through an adapter. The package will render the report index, file listings and annotated source views. Implementation is tracked in [MageLens/Core#1](https://github.com/MageLens/Core/issues/1).
+## How the views fit together
 
-## What readers will see
+MageLens uses [Core’s shared coverage renderer](https://github.com/MageLens/Core/tree/v0.3.0/shared-coverage) for common navigation, tables and source views. Each collector retains its own measurement units and limitations. A missing measurement is different from an eligible line with zero hits.
 
-- PHP, JavaScript, XML and template reports will use the same navigation, layout and coverage indicators. Template reports will use the same renderer for PHTML and Twig wherever coverage data is available.
-- Each view will label what its collector measured. For example, a JavaScript file will show statement coverage, while an XML file will identify declarations with observed effects. Collector warnings will stay visible alongside the affected source.
-- Readers will be able to choose a light or dark theme and keep that choice as they move between reports. Navigation, source highlighting and theme controls will work when the generated report is opened offline.
-
-The related [One combined report by directory](Unified-Reports) initiative will group coverage from multiple collectors under a shared source tree. Unified Report supplies the common presentation for browsing those results.
+[Report guide](https://github.com/MageLens/MageLens/blob/v1.11.1/compose/docs/coverage.md#coverage-report-views) · [SQLite queries](Machine-readable-reports) · [View switcher](https://github.com/MageLens/MageLens/issues/100) · [Shared renderer](https://github.com/MageLens/Core/issues/1)
