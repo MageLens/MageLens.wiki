@@ -1,38 +1,33 @@
-[← Roadmap](Roadmap)
+[← Roadmap](Roadmap) · OSS-01
 
-**Status:** Per-attempt collection implemented. Published navigation and SQLite queries are planned.
+**🟢 Available in [v1.11.1](https://github.com/MageLens/MageLens/releases/tag/v1.11.1).** Open `coverage/index.html`, choose **By test** and select a Cypress, Playwright or CLI attempt. Each retry has its own outcome and highlighted source. Use the shared activity view to inspect execution outside an individual attempt.
 
-**Priority:** High  
-**Initiative:** OSS-01
+## Which tests ran this file?
 
-## Motivation
+Run `./bin/run-coverage --include-machine-report` and open [the SQLite report](Machine-readable-reports). Replace the example path with a file relative to the Magento root.
 
-Aggregate coverage shows what the suite executed, but not which scenarios produced that evidence. Developers and external AI agents need to navigate from source code to relevant tests and from a test to the code it exercised.
+```sql
+SELECT DISTINCT runner, spec, test_name, retry, outcome, attempt_key
+FROM record_attempts
+WHERE file_path = 'app/code/Magefan/Blog/Controller/Post/View.php'
+ORDER BY runner, spec, test_name, retry, attempt_key
+LIMIT 25;
+```
 
-When the Cypress, Playwright or CLI tests finish, their attempt IDs tie covered PHP lines, JavaScript and template counters, and XML declarations to the tests that exercised them. The run writes private data to `coverage/attribution/`, including separate retry attempts and explicitly unattributed work. The HTML demo and published report exclude these files. [Per-test attribution guide](https://github.com/MageLens/MageLens/blob/HEAD/docs/coverage.md#per-test-attribution)
+Use an `attempt_key` from the results to see what that attempt reached.
 
-## Goals
+```sql
+SELECT DISTINCT file_path, source_type, metric, start_line, end_line
+FROM record_attempts
+WHERE attempt_key = 'replace-with-attempt-key'
+ORDER BY file_path, start_line, end_line, source_type, metric
+LIMIT 100;
+```
 
-- Associate individual tests with PHP, JavaScript, template and XML evidence.
-- Preserve stable test identities, parameterization, runner information and separate retry attempts.
-- Correlate HTTP requests and browser contexts with their originating test attempts.
-- Expose these relationships through the [SQLite report and deterministic queries](Machine-readable-reports).
+## Measurement boundaries
 
-## Acceptance criteria
+- Collected requests and commands link PHP lines and observed XML effects to the originating attempt. JavaScript and template attribution uses statement, function and branch counters. Template executable-line totals and DOM presence do not carry per-attempt attribution.
+- Several tests can reach the same point. Shared work remains separate in `unattributed_hits`. A hit shows that code ran. Only the test’s assertions tell you what it checked.
+- The raw JSON in `coverage/attribution/` stays local. The HTML report shows the derived views. The optional SQLite export includes names, spec paths, retries, outcomes and attributed records. Check the `test-attribution` row in `manifest` before drawing conclusions.
 
-- Query tests that executed a file or eligible coverage point, and code executed by a specific test attempt.
-- Record both tests when two tests execute the same point; supported parallel execution must not mix attribution.
-- Keep late-finishing requests attached to their originating attempt.
-- Distinguish failed attempts from successful retries.
-- Explicitly identify shared setup, warm-up, unattributed execution and missing evidence.
-- Preserve collector-specific measurement semantics and source/run identity for every attributed observation.
-
-## Dependencies and related work
-
-Coordinate collection contracts with the SQLite schema, [failed-run diagnostics](Coverage-Diagnostics-for-Failed-Runs) and [validated shard merging](Parallel-Coverage-Collection-and-Merging). [Change-aware coverage](https://github.com/MageLens/MageLens/wiki/Change%E2%80%90Aware-Coverage) consumes observed test-to-code relationships. [XML](XML-Configuration-Coverage) hits inherit the attempt of the collected request or CLI command. Planned [EAV](EAV-Attribute-Usage-Coverage) usage should retain test and attempt identity where supported; [background work](CLI-and-Background-Process-Coverage) requires reliable job or message correlation.
-
-## Nuances
-
-Do not infer ownership from the final aggregate report or subtract cumulative boolean hit sets to determine what each test executed. Storing aggregate coverage in SQLite does not create attribution. Coverage proves execution, not that an assertion checked the result.
-
-Factual test-to-code lookups, including queries over retained evidence, remain available in OSS.
+[Attribution guide](https://github.com/MageLens/MageLens/blob/v1.11.1/compose/docs/coverage.md#per-test-attribution) · [Change-aware coverage](https://github.com/MageLens/MageLens/issues/95) · [Failed runs](Coverage-Diagnostics-for-Failed-Runs) · [Background work](CLI-and-Background-Process-Coverage) · [Shard merging](Parallel-Coverage-Collection-and-Merging)
