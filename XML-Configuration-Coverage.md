@@ -1,10 +1,10 @@
 [← Wiki home](Home) · [Roadmap](Roadmap)
 
-This report requires **MageLens 1.10.0 or later** and supports Magento Open Source and Mage-OS. [Check the latest release](https://github.com/MageLens/MageLens/releases/latest). [Browse the demo’s XML source tree](https://magelens-coverage-demo.vitaliyboykostarkon.chatgpt.site/xml/index.html) or see the [coverage guide](https://github.com/MageLens/MageLens/blob/HEAD/docs/coverage.md#xml-configuration-coverage).
+This report requires **MageLens 1.10.0 or later** and supports Magento Open Source and Mage-OS. [Check the latest release](https://github.com/MageLens/MageLens/releases/latest). [Explore the live demo reports](https://magelens.github.io/MageLens/) or see the [coverage guide](https://github.com/MageLens/MageLens/blob/v1.11.1/compose/docs/coverage.md#xml-configuration-coverage).
 
 ## Open the report
 
-On an existing installation, check `.runtime/install-profile` and rerun `./install.sh` with the same platform, theme and runner flags to install the collector. Run `./bin/run-coverage`, open the URL printed on success, and choose **XML configuration lines**. The local entry point is `coverage/xml/index.html`. For production-mode DI coverage, first run `./bin/deploy-production` to record the compiled configuration's origins.
+From the installation directory (`compose/` in a Git checkout), check `.runtime/install-profile` and rerun `./install.sh` with the same platform, theme and runner flags to install the collector. Run `./bin/run-coverage` and open the printed URL or `coverage/index.html`. Choose **By language** and follow the XML report link for declaration details. The native report is in `coverage/xml/index.html`. Choose **By directory** to see XML alongside module code or **By test** to check one attempt. For production-mode DI coverage, first run `./bin/deploy-production` to record the compiled configuration's origins.
 
 Browse to an original XML file and open **Declaration details**. A measured line is covered when at least one declaration on it produced a recorded effect. Amber means a line contains both covered and missed declarations. Unsupported lines and ambiguous origins are marked unmeasured and excluded from the percentage. An eligible declaration with no observed effect stays uncovered. The report also gives declaration-level totals, including a separate layout breakdown. Loading or merging a file alone earns no coverage.
 
@@ -12,7 +12,7 @@ Browse to an original XML file and open **Declaration details**. A measured line
 
 The dots describe which capabilities MageLens implements. The colors in an individual run’s report describe what that run exercised.
 
-| Status in 1.10.0 | XML source or capability | What you can measure |
+| Status in 1.11.1 | XML source or capability | What you can measure |
 | --- | --- | --- |
 | 🟢 Implemented | `config.xml` | Reads of effective default, website and store values that can be traced to their XML source. |
 | 🟢 Implemented | Admin `system.xml` | Configuration fields Magento renders when a test opens the corresponding Admin settings page. |
@@ -31,7 +31,7 @@ The dots describe which capabilities MageLens implements. The colors in an indiv
 | 🔵 Planned | [Unused settings detector](#unused-settings-detector) | Find potentially unused configuration across module defaults, database values and deployment configuration. |
 | 🔵 Planned | [Unused database triggers detector](#unused-database-triggers-detector) | Inventory triggers and investigate which ones fire during measured scenarios. |
 
-Open the declaration details for area-specific outcomes, overrides, cache-only evidence and unsupported effects. Warm-up contributes zero hits. Supported observer and DI registrations can be measured in a GraphQL request even though GraphQL routing itself is outside the routing adapter. The [coverage guide](https://github.com/MageLens/MageLens/blob/HEAD/docs/coverage.md#xml-configuration-coverage) describes the individual evidence rules.
+Open the declaration details for area-specific outcomes, overrides, cache-only evidence and unsupported effects. Warm-up contributes zero hits. Supported observer and DI registrations can be measured in a GraphQL request even though GraphQL routing itself is outside the routing adapter. The [coverage guide](https://github.com/MageLens/MageLens/blob/v1.11.1/compose/docs/coverage.md#xml-configuration-coverage) describes the individual evidence rules.
 
 ## Proposed delivery
 
@@ -65,4 +65,4 @@ The original feasibility study reviewed Magento Open Source 2.4.8-p5 and Mage-OS
 
 - [Per-test attribution](Per‐Test-Full‐Stack-Coverage) associates observed XML declarations with the attempt of their collected PHP request or CLI command.
 - [CLI and background process coverage](CLI-and-Background-Process-Coverage) tracks extensions for additional process boundaries and job or message correlation.
-- [Combined directory view](Unified-Reports), [machine-readable reports](Machine-readable-reports) and [telemetry](Telemetry-and-Performance) track further reporting and benchmarking work.
+- [Browse XML by directory](Unified-Reports), [query collected observations in SQLite](Machine-readable-reports) or [measure the reporting stages](Telemetry-and-Performance).
