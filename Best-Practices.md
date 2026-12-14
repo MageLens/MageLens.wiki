@@ -116,7 +116,7 @@ For example, use the same declined-payment spec in both runs. On the PR, the pay
 
 ## 13. Run fixture self-tests before launching the suite
 
-Run a preflight check after fixture setup and before the first scenario. Look up each fixture used by the run using its expected hash-derived identifier, then compare the stored fields and relationships with the declared baseline. The SKU can still match even if a previous test changed the product’s price or website assignment.
+Check fixtures when they become available. Verify shared prerequisites before the first scenario. For data created on demand, run the same check in the setup helper before the scenario uses it. Look up each fixture by its expected hash-derived identifier, then compare the stored fields and relationships with the declared baseline. The SKU can still match even if a previous test changed the product’s price or website assignment.
 
 - **Immutable fixture.** If a stored value differs, fail preflight and block the suite until the discrepancy is fixed. Report the fixture name, lookup key, changed field, and expected and actual values. Keep the record available for diagnosis. For example, if `inStockSimpleProduct` has a baseline price of 20 and the stored price is 15, report both values and stop before checkout runs.
 - **Mutable fixture.** Use the fixture helper to restore the worker’s copy to its baseline and verify the result. If the reset is incomplete, block the suite. Keep the per-scenario reset in place so each scenario starts with its own expected state.
