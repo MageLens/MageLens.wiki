@@ -1,10 +1,12 @@
+<!-- Copyright (c)  MageLens -->
+
 [← Wiki home](Home) · [Roadmap](Roadmap)
 
-This report requires **MageLens 1.10.0 or later** and supports Magento Open Source and Mage-OS. [Check the latest release](https://github.com/MageLens/MageLens/releases/latest). [Explore the live demo reports](https://magelens.github.io/MageLens/) or see the [coverage guide](https://github.com/MageLens/MageLens/blob/v1.11.1/compose/docs/coverage.md#xml-configuration-coverage).
+This report requires **MageLens 1.10.0 or later** and supports Magento Open Source and Mage-OS. [Check the latest release](https://github.com/MageLens/MageLens/releases/latest). [Explore the live demo reports](https://magelens.github.io/MageLens/) or see the [coverage guide](https://github.com/MageLens/MageLens/blob/v1.12.1/compose/docs/coverage.md#xml-configuration-coverage).
 
 ## Open the report
 
-From the installation directory (`compose/` in a Git checkout), check `.runtime/install-profile` and rerun `./install.sh` with the same platform, theme and runner flags to install the collector. Run `./bin/run-coverage` and open the printed URL or `coverage/index.html`. Choose **By language** and follow the XML report link for declaration details. The native report is in `coverage/xml/index.html`. Choose **By directory** to see XML alongside module code or **By test** to check one attempt. For production-mode DI coverage, first run `./bin/deploy-production` to record the compiled configuration's origins.
+Follow the [upgrade steps](Home#upgrade-an-existing-installation) if you still need to rebuild the PHP collector. From the installation directory (`compose/` in a Git checkout), run `./bin/run-coverage` and open the printed URL or `coverage/index.html`. Choose **By language** and follow the XML report link for declaration details. The native report is in `coverage/xml/index.html`. Choose **By directory** to see XML alongside module code or **By test** to check one attempt. In [Fast mode](CI-and-Debug-Modes), run `./bin/deploy-production` after code changes to refresh the compiled DI configuration and its source information.
 
 Browse to an original XML file and open **Declaration details**. A measured line is covered when at least one declaration on it produced a recorded effect. Amber means a line contains both covered and missed declarations. Unsupported lines and ambiguous origins are marked unmeasured and excluded from the percentage. An eligible declaration with no observed effect stays uncovered. The report also gives declaration-level totals, including a separate layout breakdown. Loading or merging a file alone earns no coverage.
 
@@ -12,18 +14,18 @@ Browse to an original XML file and open **Declaration details**. A measured line
 
 The dots describe which capabilities MageLens implements. The colors in an individual run’s report describe what that run exercised.
 
-| Status in 1.11.1 | XML source or capability | What you can measure |
+| Status in 1.12.1 | XML source or capability | What you can measure |
 | --- | --- | --- |
 | 🟢 Implemented | `config.xml` | Reads of effective default, website and store values that can be traced to their XML source. |
 | 🟢 Implemented | Admin `system.xml` | Configuration fields Magento renders when a test opens the corresponding Admin settings page. |
 | 🟢 Implemented | `events.xml` | Entry into a registered observer’s `execute()` method, attributed to its registration and area. |
 | 🟢 Implemented | `di.xml` | Plugin callbacks reached, preferences selected, virtual types constructed, constructor arguments applied and configured object lifetimes used. Production DI requires compiled provenance. |
-| 🟢 Implemented | Layout and page layout XML | Supported handles, blocks, containers, moves, removals, arguments and page configuration. Block creation, HTML rendering and template execution have separate evidence. [Declaration-level limits](https://github.com/MageLens/MageLens/blob/HEAD/tests/layout-xml-inventory.md) |
+| 🟢 Implemented | Layout and page layout XML | Supported handles, blocks, containers, moves, removals, arguments and page configuration for the active theme, including Admin. Unrelated getter calls earn no credit. Block creation, HTML rendering and template execution have separate evidence. [Declaration-level limits](https://github.com/MageLens/MageLens/blob/v1.12.1/tests/layout-xml-inventory.md) |
 | 🟢 Implemented | Standalone Admin UI component XML | Native creation and preparation, data-provider execution and configuration delivery for supported fields, columns and data sources. The browser records rendering, actions and grid reloads separately. |
 | 🟢 Implemented | Storefront and Admin `routes.xml` | Native route and module selection, followed separately by entry into the selected controller. |
-| 🟡 Partial | API routing in `webapi.xml` | Synchronous REST route selection, permission decisions and service entry. SOAP, asynchronous and bulk REST are outside the current collector. GraphQL routing is also unmeasured. |
+| 🟡 Partial | API routing in `webapi.xml` | Synchronous REST route selection, permission decisions and service entry, including calls through generated interceptors in production mode. SOAP, asynchronous and bulk REST are outside the current collector. GraphQL routing is also unmeasured. |
 | 🟢 Implemented | `acl.xml` and `menu.xml` | Native ACL checks and menu entries rendered or followed. Navigation is linked to the emitted menu item and destination response. |
-| 🟢 Implemented | `crontab.xml` | Literal schedule evaluation, handler entry and handler completion. Directly invoking a job can exercise its handler independently of its schedule. |
+| 🟢 Implemented | `crontab.xml` | Schedule evaluation through a literal `<schedule>` or a resolved `<config_path>`, handler entry and completion. A configuration read alone earns no schedule credit. Running a job directly can exercise its handler independently. |
 | 🟡 Partial | Background process coverage | Explicit Magento CLI tests and supported cron effects are measured. Per-message queue attribution and indexer-worker XML usage remain planned. |
 | 🔵 Planned | `extension_attributes.xml` | Runtime consumption of extension-attribute declarations. |
 | 🔵 Planned | Declarative schema (`db_schema.xml`) | Distinguish schema interpretation, comparison, planned DDL and applied DDL during setup or upgrade. |
@@ -31,7 +33,9 @@ The dots describe which capabilities MageLens implements. The colors in an indiv
 | 🔵 Planned | [Unused settings detector](#unused-settings-detector) | Find potentially unused configuration across module defaults, database values and deployment configuration. |
 | 🔵 Planned | [Unused database triggers detector](#unused-database-triggers-detector) | Inventory triggers and investigate which ones fire during measured scenarios. |
 
-Open the declaration details for area-specific outcomes, overrides, cache-only evidence and unsupported effects. Warm-up contributes zero hits. Supported observer and DI registrations can be measured in a GraphQL request even though GraphQL routing itself is outside the routing adapter. The [coverage guide](https://github.com/MageLens/MageLens/blob/v1.11.1/compose/docs/coverage.md#xml-configuration-coverage) describes the individual evidence rules.
+Open the declaration details for area-specific outcomes, overrides, cache-only evidence and unsupported effects. Warm-up contributes zero hits. Supported observer and DI registrations can be measured in a GraphQL request even though GraphQL routing itself is outside the routing adapter. The [coverage guide](https://github.com/MageLens/MageLens/blob/v1.12.1/compose/docs/coverage.md#xml-configuration-coverage) describes the individual evidence rules.
+
+If a test changes a setting, [restore the original override](Coverage-Diagnostics-for-Failed-Runs#when-tests-change-configuration) before the suite ends. A read served by a database override earns no credit for the XML default, even if the two values match.
 
 ## Proposed delivery
 

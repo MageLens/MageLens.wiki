@@ -1,10 +1,12 @@
+<!-- Copyright (c)  MageLens -->
+
 [← Roadmap](Roadmap)
 
-**🟡 Local measurements shipped in [v1.11.1](https://github.com/MageLens/MageLens/releases/tag/v1.11.1).** Historical comparisons, regression budgets and application profiling remain planned.
+**🟡 Local measurements are available in [v1.12.1](https://github.com/MageLens/MageLens/releases/tag/v1.12.1).** Historical comparisons, regression budgets and application profiling remain planned.
 
 ## Measure a coverage run
 
-From the installation directory (`compose/` in a checkout), run
+Run these commands from the installation directory (`compose/` in a checkout).
 
 ```bash
 ./bin/run-coverage --include-machine-report --measure
@@ -21,9 +23,11 @@ ORDER BY sequence;
 
 The `run` row spans the stages and cleanup. Avoid adding it to the individual durations. Use `measurement_environment` to check the platform, theme, runner, resources and dependency pins. Check `measurement_sizes` for raw and total coverage bytes. Unavailable values are `NULL`.
 
+For comparable results, keep the same [installation mode](CI-and-Debug-Modes). Fast compresses PHP records by default and Debug keeps them raw. Check `mode` and `records` in `coverage/run.json` before comparing sizes or durations.
+
 Once the measurement writer starts, recorded observations can survive a later failure or interruption. An early failure may leave no database. Copy the file elsewhere before the next run replaces the local coverage output.
 
-[Measurement reference](https://github.com/MageLens/MageLens/blob/v1.11.1/compose/docs/coverage.md#run-measurements) · [Stage measurements](https://github.com/MageLens/MageLens/issues/96)
+[Measurement reference](https://github.com/MageLens/MageLens/blob/v1.12.1/compose/docs/coverage.md#run-measurements) · [Stage measurements](https://github.com/MageLens/MageLens/issues/96)
 
 ## Proposed follow-ups
 

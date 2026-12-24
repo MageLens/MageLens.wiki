@@ -1,3 +1,5 @@
+<!-- Copyright (c)  MageLens -->
+
 [← Roadmap](Roadmap)
 
 **Status:** Explicit CLI test collection implemented. Wider background worker coverage is planned.
@@ -9,7 +11,7 @@
 
 Important Magento behavior occurs outside HTTP requests, including queue consumers, scheduled jobs, indexing and explicit CLI operations.
 
-Explicit CLI tests already run Magento CLI and n98-magerun2 commands with run and attempt attribution. The [XML report](XML-Configuration-Coverage) distinguishes cron schedule evaluation, handler entry and completion. See the [CLI test guide](https://github.com/MageLens/MageLens/blob/HEAD/docs/coverage.md#cli-tests) for commands and fixtures.
+Explicit CLI tests already run Magento CLI and n98-magerun2 commands with run and attempt attribution. The [XML report](XML-Configuration-Coverage) distinguishes cron schedule evaluation, handler entry and completion. A direct MageRun call can exercise a handler. To cover a `<config_path>` schedule, Magento must resolve and evaluate its expression. See the [CLI test guide](https://github.com/MageLens/MageLens/blob/v1.12.1/compose/docs/coverage.md#cli-tests) for commands and fixtures.
 
 ## Goals
 

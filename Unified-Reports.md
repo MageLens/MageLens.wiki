@@ -1,6 +1,8 @@
+<!-- Copyright (c)  MageLens -->
+
 [← Roadmap](Roadmap) · [All report views](Unified-Report)
 
-**🟢 Available in [v1.11.1](https://github.com/MageLens/MageLens/releases/tag/v1.11.1).** The **By directory** view puts PHP, JavaScript, HTML/PHTML and XML coverage in one tree. Use it to review a whole feature without switching between collector reports.
+**🟢 Available in [v1.12.1](https://github.com/MageLens/MageLens/releases/tag/v1.12.1).** The **By directory** view puts PHP, JavaScript, HTML/PHTML and XML coverage in one tree. Use it to review a whole feature without switching between collector reports.
 
 ## Review a module
 
@@ -17,4 +19,4 @@ Directory totals roll up the underlying measured lines. A large file contributes
 
 The [SQLite report](Machine-readable-reports) exposes the individual metrics for queries. Keep PHP lines, JavaScript statements and branches, template expressions and XML runtime effects separate when comparing those metrics. Adding the collector totals can double-count mixed source lines.
 
-[Measurement rules](https://github.com/MageLens/MageLens/blob/v1.11.1/compose/docs/coverage.md#coverage-report-views) · [Directory aggregation](https://github.com/MageLens/Core/tree/v0.3.0/shared-coverage) · [Original proposal and revision history](https://github.com/MageLens/MageLens/wiki/Unified-Reports/_history)
+[Measurement rules](https://github.com/MageLens/MageLens/blob/v1.12.1/compose/docs/coverage.md#coverage-report-views) · [Directory aggregation](https://github.com/MageLens/Core/tree/v0.4.0/shared-coverage) · [Original proposal and revision history](https://github.com/MageLens/MageLens/wiki/Unified-Reports/_history)

@@ -1,22 +1,40 @@
-[**MageLens v1.11.1**](https://github.com/MageLens/MageLens/releases/tag/v1.11.1) is the current stable release. Updated 14 December 2026. [Try the demo](Home#try-the-demo-in-one-command) · [Browse the live reports](https://magelens.github.io/MageLens/) · [Check host and PHP support](#what-exists-today)
+<!-- Copyright (c)  MageLens -->
+
+[**MageLens v1.12.1**](https://github.com/MageLens/MageLens/releases/tag/v1.12.1) is the current stable release, published 23 December 2026. [Try the demo](Home#try-the-demo-in-one-command) · [Upgrade from v1.11.1](Home#upgrade-an-existing-installation) · [Check host and PHP support](#what-exists-today)
+
+## Shipped in the 1.12 series
+
+The stable release includes the v1.12.0 prerelease changes and adds verified Alpine binding coverage to the Hyvä CSP demo.
+
+| Initiative | Available in v1.12.1 |
+| --- | --- |
+| 🟢 [Mage-OS by default](https://github.com/MageLens/MageLens/issues/192) | A new Compose store starts with Mage-OS, Luma and Cypress without Marketplace keys. Use `--magento` for Magento Open Source. |
+| 🟢 [Fast and Debug modes](CI-and-Debug-Modes) | Fast uses Magento production mode and compressed PHP records. Install with `--debug` for developer mode, the Cypress Runner UI and raw records. |
+| 🟢 [Copy a running Mark Shust store](Container-Environment-Support#copy-a-running-mark-shust-store) | Preview with `./install.sh --from-markshust ../my-shop --dry-run`. Copy the application, media and database into an independent Docker project. |
+| 🟢 [Cypress on Warden and DDEV](Container-Environment-Support) | Both adapters accept `--cypress` on an existing store. Playwright remains the default. [#172](https://github.com/MageLens/MageLens/issues/172) |
+| 🟢 [Mage-OS Blog demo](Home#try-the-demo-in-one-command) | `./install.sh --demo` runs 10 storefront and Admin journeys. [Live reports](https://magelens.github.io/MageLens/) cover Luma and Hyvä CSP with both runners. [#183](https://github.com/MageLens/MageLens/issues/183) |
+| 🟢 [Hyvä CSP demo bindings](Unified-Report#inspect-the-customer-menu) | The article journey opens and closes My Account. Both Hyvä reports show 5/5 measured template lines covered. [#234](https://github.com/MageLens/MageLens/issues/234) |
+| 🟢 [Unmeasured templates](Machine-readable-reports#check-the-evidence-first) | Execution and DOM presence show **N/A** when no observations arrive. SQLite schema v2 keeps the inventory and excludes unmeasured units from totals and missed code. [#220](https://github.com/MageLens/MageLens/issues/220) |
+| 🟢 [Configuration validation](Coverage-Diagnostics-for-Failed-Runs#when-tests-change-configuration) | MageLens identifies changed overrides, accepts verified restores and keeps independently validated reports for local inspection. [#229](https://github.com/MageLens/MageLens/issues/229) |
+| 🟢 [Cron and REST coverage](XML-Configuration-Coverage#what-magelens-measures) | Track cron schedules resolved through `<config_path>` and REST service entry through generated interceptors. |
 
 ## Shipped in the 1.11 series
 
-| Initiative | Available in v1.11.1 |
+| Initiative | Available since 1.11 |
 | --- | --- |
-| 🟢 [Warden and DDEV](Container-Environment-Support) | Run Playwright coverage against an existing local store. The adapters restore services after the run. Cypress support is tracked separately below. |
-| 🟢 [PHP 8.4 and 8.5](https://github.com/MageLens/MageLens/blob/v1.11.1/README.md#docker-compose) | New Compose stores default to 8.5. Select either version with `--php 8.4` or `--php 8.5`. Reinstallation keeps the saved version. Both are available for AMD64 and ARM64. |
-| 🟢 [Optional one-command demo](Home#try-the-demo-in-one-command) | `./install.sh --demo` installs Magefan Blog 2.12.4 and [SampleTests v2.1.0](https://github.com/MageLens/SampleTests/releases/tag/v2.1.0), runs 11 journeys and generates coverage. Tests prepare data [on demand](Best-Practices#15-prepare-browser-fixtures-outside-coverage). |
+| 🟢 [Warden and DDEV](Container-Environment-Support) | Run Playwright coverage against an existing local store and restore services after the run. |
+| 🟢 [PHP 8.4 and 8.5](https://github.com/MageLens/MageLens/blob/v1.12.1/README.md#docker-compose) | New Compose stores default to 8.5. Select either version with `--php 8.4` or `--php 8.5`. Reinstallation keeps the saved version. Both are available for AMD64 and ARM64. |
+| 🟢 [Optional one-command demo](Home#try-the-demo-in-one-command) | Install the demo, run its tests and generate coverage with one command. Each test prepares its data [on demand](Best-Practices#15-prepare-browser-fixtures-outside-coverage). |
 | 🟢 [Unified report](Unified-Report) | Switch between **By language**, **By directory** and **By test** with shared navigation and source highlighting. [View switcher](https://github.com/MageLens/MageLens/issues/100) · [Core renderer](https://github.com/MageLens/Core/issues/1) |
 | 🟢 [Coverage by directory](Unified-Reports) | Inspect PHP, JavaScript, template and XML coverage in the same source tree. Combined totals count each measured source line once. |
 | 🟢 [SQLite coverage database](Machine-readable-reports) | `--include-machine-report` writes `coverage/report.sqlite` and `coverage/schema.sql`. Query totals, eligible points, missed code and test attempts. [#68](https://github.com/MageLens/MageLens/issues/68) |
-| 🟢 [OSS-01 — Per-test full-stack coverage](https://github.com/MageLens/MageLens/wiki/Per%E2%80%90Test-Full%E2%80%90Stack-Coverage) | Browse individual browser and CLI attempts, separate retries and shared work, and query which tests reached a file. [Attribution limits](https://github.com/MageLens/MageLens/blob/v1.11.1/compose/docs/coverage.md#per-test-attribution) |
+| 🟢 [OSS-01 — Per-test full-stack coverage](https://github.com/MageLens/MageLens/wiki/Per%E2%80%90Test-Full%E2%80%90Stack-Coverage) | Browse individual browser and CLI attempts, separate retries and shared work, and query which tests reached a file. [Attribution limits](https://github.com/MageLens/MageLens/blob/v1.12.1/compose/docs/coverage.md#per-test-attribution) |
 | 🟢 [HTML snapshots on failure](Coverage-Diagnostics-for-Failed-Runs) | Inspect the failed page alongside Cypress and Playwright screenshots. Validated coverage can still publish when a test fails. The command exits with an error. |
 | 🟢 [Local run measurements](Telemetry-and-Performance) | Add `--measure` to `--include-machine-report` for stage timings, outcomes, environment and sizes in SQLite. [#96](https://github.com/MageLens/MageLens/issues/96) |
 
 ## What exists today
 
-[Release qualification](https://github.com/MageLens/MageLens/actions/runs/49160070972) covered **eight Compose combinations**, with 64 browser and 24 CLI scenarios. Seven ran on Linux and one on Windows. The gate compared coverage across all combinations, including full results within each theme.
+[Release qualification](https://github.com/MageLens/MageLens/actions/runs/51348825615) covered **eight Fast mode combinations** with 64 browser and 24 CLI scenarios. Seven ran on Linux and one on Windows. The four reports for each theme matched, including measurement warnings. Each Cypress case also passed all 11 runner regressions.
 
 | Host | Platform | Storefront | Cypress | Playwright |
 | --- | --- | --- | --- | --- |
@@ -28,11 +46,12 @@
 
 The table shows the profiles exercised in release CI. A dash means that the job did not run on this host. Windows uses Ubuntu 24.04 under WSL2, a checkout in the Linux filesystem and `--container-only`.
 
-- **Existing stores.** [Warden 0.16.1 and DDEV 1.25.6](Container-Environment-Support) each have a separate required Linux check with Mage-OS, PHP 8.4, Luma and Playwright.
+- **[Debug mode](https://github.com/MageLens/MageLens/actions/runs/51348825615/job/158639500139).** A separate Linux job ran Mage-OS, Luma and Playwright with PHP 8.4 in Magento developer mode.
+- **Existing stores.** [Warden 0.16.1 and DDEV 1.25.6](Container-Environment-Support) each passed separate Linux checks with Cypress and Playwright on Mage-OS, PHP 8.4 and Luma.
 - **[Apple Silicon](macOS-Compatibility).** All eight Compose combinations are supported with native `linux/arm64` containers on Docker Desktop or Colima using `vz`. macOS validation is separate from the automated matrix. Intel Mac support is not planned.
-- **Public demo.** The [showcase](https://magelens.github.io/MageLens/) publishes both Luma reports. Each runner passed all 11 Blog journeys. The regular Hyvä CSP release checks are separate from the proposed Hyvä Blog showcase.
+- **Public demo.** The [release workflow](https://github.com/MageLens/MageLens/actions/runs/51373142797) ran the Blog demo separately. All four theme and runner combinations passed 10/10 journeys each.
 
-[Qualification workflow](https://github.com/MageLens/MageLens/blob/v1.11.1/.github/workflows/ci.yml) · [Test guide](https://github.com/MageLens/MageLens/blob/v1.11.1/tests/README.md) · [Installation options](https://github.com/MageLens/MageLens/blob/v1.11.1/README.md#quick-start)
+[Qualification workflow](https://github.com/MageLens/MageLens/blob/v1.12.1/.github/workflows/ci.yml) · [Test guide](https://github.com/MageLens/MageLens/blob/v1.12.1/tests/README.md) · [Installation options](https://github.com/MageLens/MageLens/blob/v1.12.1/README.md#quick-start)
 
 ## Remaining work
 
@@ -40,12 +59,11 @@ The table shows the profiles exercised in release CI. A dash means that the job 
 
 | Initiative | Intended outcome | Status and remaining work |
 | --- | --- | --- |
-| [Cypress on Warden and DDEV](https://github.com/MageLens/MageLens/issues/172) | Run existing Cypress suites without converting them to Playwright | 🔵 Open · Validate both adapters with Cypress |
-| [Hyvä CSP Blog showcase](https://github.com/MageLens/MageLens/issues/183) | Publish both runners alongside the Luma reports | 🔵 Open · Verify public dependencies, sidebar search and tag-cloud behavior |
-| [PHP 8.6](https://github.com/MageLens/MageLens/blob/v1.11.1/README.md#docker-compose) | Add a third Compose PHP version | 🔵 Planned · PCOV support alone does not qualify the installer |
-| [Fast and Debug modes (LLM-to-TDD)](CI-and-Debug-Modes) | Production-mode CI and developer-mode feedback with consistent coverage | 🔵 In development · [Installation modes](https://github.com/MageLens/MageLens/pull/161), [compression](https://github.com/MageLens/MageLens/pull/166) and [validation](https://github.com/MageLens/MageLens/issues/138) |
+| [PHP 8.6](https://github.com/MageLens/MageLens/blob/v1.12.1/README.md#docker-compose) | Add a third Compose PHP version | 🔵 Planned · PCOV support alone does not qualify the installer |
 | [OSS-02 — Change-aware coverage](https://github.com/MageLens/MageLens/wiki/Change%E2%80%90Aware-Coverage) | Find changed lines and the tests that exercised them | 🔵 High priority · Match Git diffs to measured source and scope. [#95](https://github.com/MageLens/MageLens/issues/95) |
-| [OSS-03 — Coverage diagnostics for failed runs](Coverage-Diagnostics-for-Failed-Runs) | Retain useful evidence when collection is incomplete | 🟡 High priority · Test failures are handled. Interrupted runs publish no new report. Broader partial diagnostics remain proposed. [#97](https://github.com/MageLens/MageLens/issues/97) |
+| [OSS-03 — Coverage diagnostics for failed runs](Coverage-Diagnostics-for-Failed-Runs) | Retain useful evidence when collection is incomplete | 🟡 High priority · Validated coverage can publish after failed tests. Configuration drift leaves private evidence. Broader diagnostics for incomplete collection remain proposed. [#97](https://github.com/MageLens/MageLens/issues/97) |
+| [Configuration changes during tests](https://github.com/MageLens/MageLens/issues/237) | Preserve coverage when a test intentionally leaves a changed database override | 🟡 [In development](https://github.com/MageLens/MageLens/pull/238) · v1.12.1 still requires restoration before the suite ends |
+| [Shared Core tools](https://github.com/MageLens/MageLens/issues/195) | Share tooling across MageLens projects | 🟡 [Core 0.4.0](https://github.com/MageLens/Core/tree/v0.4.0/browser-runner) builds both browser runners and maintains the Cypress patch and regressions. Shared tooling for JavaScript, PHP, project names and warm-up remains on the roadmap. |
 | [IDE integration](IDE-Integration) | Launch coverage and open results in the editor | 🔵 Planned · [Map Clover paths to the host](https://github.com/MageLens/MageLens/issues/99) and add editor integration |
 | [Telemetry and performance auditing](Telemetry-and-Performance) | Compare runs and identify regressions | 🟡 Local measurements shipped. Persistent history, baselines and performance audits remain proposed |
 | [Machine-readable queries](Machine-readable-reports#remaining-work) | Provide convenient, bounded access to coverage data | 🟡 SQL views shipped. A dedicated query CLI and change-aware analysis remain proposals |
@@ -87,6 +105,6 @@ Keep raw evidence, SQLite export and ordinary queries accessible to developers a
 
 ## Shared completion standard
 
-Changes must preserve original source files, exclude warm-up activity from coverage, and retain the checks that reject stale or incomplete results. Before a software release, run the complete required E2E matrix and other project-required checks against the final candidate. A smoke test helps development but does not replace that gate. See [project instructions](https://github.com/MageLens/MageLens/blob/v1.11.1/AGENTS.md).
+Changes must preserve original source files, exclude warm-up activity from coverage, and retain the checks that reject stale or incomplete results. Before a software release, run the complete required E2E matrix and other project-required checks against the final candidate. A smoke test helps development but does not replace that gate. See [project instructions](https://github.com/MageLens/MageLens/blob/v1.12.1/AGENTS.md).
 
-The [original proposal baseline](https://github.com/MageLens/MageLens/commit/86599434e9596235d3432c39225a6ea1219ebed6) dates from 23 October 2026. The release status above reflects v1.11.1.
+The [original proposal baseline](https://github.com/MageLens/MageLens/commit/86599434e9596235d3432c39225a6ea1219ebed6) dates from 23 October 2026. The release status above reflects v1.12.1.

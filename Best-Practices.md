@@ -1,3 +1,5 @@
+<!-- Copyright (c)  MageLens -->
+
 These practices keep MageLens scenarios reliable, fast and useful as executable documentation. They apply to Cypress and Playwright; the selector guidance also applies to application JavaScript in general.
 
 ## 1. Use stable IDs and attributes for behavior
@@ -101,6 +103,8 @@ A core change needs scenarios for each supported configuration that changes the 
 4. **Check coverage.** Inspect a fresh MageLens report for the changed module or theme. Check that the scenario exercised the intended code and look for a missed customer outcome. For example, a passing discount test can exercise the coupon success path while leaving the rejection path untouched.
 5. **Green again.** Add a scenario for each meaningful gap. For the coupon example, apply it to an ineligible cart, assert that the shopper sees the rejection, and verify that the total stays the same. Fix any defect the new test exposes, then rerun the affected scenarios and collect fresh coverage.
 
+For a Compose store, install with [`--debug`](CI-and-Debug-Modes) to work in developer mode. In Fast mode, run `./bin/deploy-production` after code changes.
+
 For LLM-assisted TDD, keep the acceptance criteria, failing assertion, implementation and coverage review in the same conversation so the agent can use the evidence from each run. The [MageLens TDD guide](https://magelens.dev/guides/test-driven-development/) includes the prompts for each stage.
 
 ## 12. Run functional tests on every pull request and E2E tests on releases
@@ -137,7 +141,7 @@ Keep Cypress and Playwright specs, support files, and fixture setup in JavaScrip
 
 **Prepare data on demand.** Each test creates or finds the records it needs and verifies them before the browser navigates. Keep those requests and commands separate from measured traffic. Setup can execute application code and inflate the coverage attributed to a journey.
 
-In the [Blog demo](Home#try-the-demo-in-one-command), SampleTests prepares each journey in the PHP container without browser coverage cookies or CLI collection flags. Run `./install.sh --demo` from `compose/` for the first run and `./bin/run-coverage` for reruns. Both commands handle fixture preparation automatically. [Browser fixture guide](https://github.com/MageLens/MageLens/blob/v1.11.1/compose/docs/coverage.md#prepare-browser-fixtures)
+In the [Blog demo](Home#try-the-demo-in-one-command), SampleTests prepares each journey in the PHP container without browser coverage cookies or CLI collection flags. Run `./install.sh --demo` from `compose/` for the first run and `./bin/run-coverage` for reruns. Both commands handle fixture preparation automatically. [Browser fixture guide](https://github.com/MageLens/MageLens/blob/v1.12.1/compose/docs/coverage.md#prepare-browser-fixtures)
 
 Avoid invoking custom PHP scripts from browser tests. `Test/MageLens/hooks.php` is an optional compatibility mechanism for existing suites and is deprecated for new browser test setup.
 

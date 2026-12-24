@@ -1,6 +1,8 @@
+<!-- Copyright (c)  MageLens -->
+
 [← Roadmap](Roadmap)
 
-**🟢 SQLite export is available in [v1.11.1](https://github.com/MageLens/MageLens/releases/tag/v1.11.1).** Query coverage by file, module, test or attempt without parsing HTML. From the installation directory (`compose/` in a Git checkout), run
+**🟢 SQLite export is available in [v1.12.1](https://github.com/MageLens/MageLens/releases/tag/v1.12.1).** Query coverage by file, module, test or attempt without parsing HTML. Run these commands from the installation directory (`compose/` in a Git checkout).
 
 ```bash
 ./bin/run-coverage --include-machine-report
@@ -12,19 +14,28 @@ The flag adds `coverage/report.sqlite` and `coverage/schema.sql` alongside the e
 ## Check the evidence first
 
 ```sql
-SELECT collector, status, scope, limitations
+SELECT schema_version, collector, status, scope, limitations
 FROM manifest
 ORDER BY collector;
 ```
 
-Check for `collected`, `not_collected`, `inventory_only` or `in_progress` before interpreting a gap. Missing observations cannot establish zero coverage. The manifest also records the schema version, run ID and source commit when available.
+The manifest records the run ID, source commit when available and measurement limitations. Read the status before interpreting a zero.
+
+| Status | How to read the result |
+| --- | --- |
+| `collected` | Eligible units without hits are uncovered. |
+| `inventory_only` | The template inventory exists, but no observations arrived. Execution and DOM presence show **N/A**. |
+| `not_collected` | No verified records are available for this collector. Check [failed-run diagnostics](Coverage-Diagnostics-for-Failed-Runs). |
+| `in_progress` | Measurements have started. The run may still be active or may have stopped before finalization. |
+
+**Schema v2** keeps inventory-only units in `records` with `covered IS NULL` in `record_coverage`. They never enter `uncovered_records`. The totals views report zero measured units and a `NULL` percentage for that inventory. Filter on `total > 0` when ranking files. For older schema v1 databases, first restrict queries to collectors with `manifest.status = 'collected'`.
 
 ## Find files with missed PHP lines
 
 ```sql
 SELECT file_path, covered, total, percent
 FROM file_totals
-WHERE source_type = 'php' AND metric = 'lines' AND covered < total
+WHERE source_type = 'php' AND metric = 'lines' AND total > 0 AND covered < total
 ORDER BY percent, file_path
 LIMIT 20;
 ```
@@ -33,7 +44,7 @@ Use `module_totals` or `metric_totals` for broader summaries, `uncovered_records
 
 Add [`--measure`](Telemetry-and-Performance) to capture run stages, environment and sizes in the same database.
 
-[Database guide and example queries](https://github.com/MageLens/MageLens/blob/v1.11.1/compose/docs/coverage.md#coverage-database) · [Versioned schema](https://github.com/MageLens/MageLens/blob/v1.11.1/compose/bin/report-schema.sql) · [Implementation](https://github.com/MageLens/MageLens/pull/86)
+[Database guide and example queries](https://github.com/MageLens/MageLens/blob/v1.12.1/compose/docs/coverage.md#coverage-database) · [Versioned schema](https://github.com/MageLens/MageLens/blob/v1.12.1/compose/bin/report-schema.sql) · [Implementation](https://github.com/MageLens/MageLens/pull/86)
 
 ## Remaining work
 
